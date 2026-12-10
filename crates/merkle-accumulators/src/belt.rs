@@ -24,7 +24,8 @@ struct Mountain {
 
 /// The constants do not depend on the hasher; they are on the default type, so that a caller names no hasher.
 impl MerkleMountainBelt {
-    /// The root of the belt without leaves.
+    /// The root of the belt without leaves, and also of the belt whose only leaf is zero, because the root of a belt
+    /// with one leaf is that leaf.
     pub const EMPTY_ROOT: B256 = B256::ZERO;
 
     /// The maximum leaf count; the leaf count plus one must fit in 64 bits.

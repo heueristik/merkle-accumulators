@@ -42,6 +42,8 @@ abstract contract MerkleMountainBelt {
     }
 
     /// @notice The root of the belt without leaves.
+    /// @dev NOTE: The root of a belt with one leaf is that leaf, so the belt whose only leaf is zero has this root too;
+    /// an override of `_checkLeaf` can reject a leaf that is zero.
     bytes32 internal constant _EMPTY_ROOT = bytes32(0);
 
     /// @notice The largest leaf count, the same as in the Rust crate `merkle-accumulators`, whose belt needs the leaf
