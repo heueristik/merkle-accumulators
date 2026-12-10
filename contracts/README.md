@@ -77,9 +77,9 @@ The contracts store only the nodes that later appends need, not the leaves, and 
 
 ## Benchmark
 
-The benchmark compares both accumulators with the fixed-depth `MerkleTree` of OpenZeppelin Contracts 5.7.0 at depths 16, 20, 24 and 32, with keccak256 and with Poseidon2 node hashes. The belt runs with a typical append size of 1 and of 4. With Poseidon2, the growing-depth tree reads its empty subtree roots from a table in its code.
+The benchmark compares both accumulators with the fixed-depth `MerkleTree` of OpenZeppelin Contracts 5.7.0 at depths 8, 16, 24 and 32, with keccak256 and with Poseidon2 node hashes. The belt runs with a typical append size of 1 and of 4. With Poseidon2, the growing-depth tree reads its empty subtree roots from a table in its code.
 
-With keccak256, storage writes take most of the gas, and the growing-depth tree uses slightly less gas than the belt.
+With keccak256, storage writes take most of the gas, and the belt and the growing-depth tree use about the same gas.
 
 With Poseidon2, the gas of the belt stays almost the same as the leaf count grows. The growing-depth tree hashes more nodes with each new level, and the fixed-depth tree hashes every level of its depth for each leaf.
 
@@ -99,7 +99,7 @@ Mean of 1,024 appends, each with the root after it and with cold storage.
 
 ### Gas of an append of 1 leaf against the leaf count
 
-Mean of the appends after each leaf count, each with the root after it and with cold storage.
+Mean of the appends in each of 8 intervals per doubling of the leaf count, at most the first 1,024 appends of each interval, each with the root after it and with cold storage. The charts show the fixed-depth trees of depths 8, 16 and 24, and the line of each ends at its last interval below its capacity.
 
 **keccak256**:
 

@@ -42,8 +42,8 @@ contracts-benchmark:
     cd contracts && FOUNDRY_PROFILE=benchmark forge test
     jq -r --arg hash poseidon2 -f contracts/test/benchmark/bar-chart.jq contracts/snapshots/AppendGasBenchmark.json > contracts/docs/benchmark-poseidon2.svg
     jq -r --arg hash keccak256 -f contracts/test/benchmark/bar-chart.jq contracts/snapshots/AppendGasBenchmark.json > contracts/docs/benchmark-keccak256.svg
-    jq -r --arg hash poseidon2 -f contracts/test/benchmark/line-chart.jq contracts/snapshots/AppendGasBenchmark.json > contracts/docs/benchmark-poseidon2-leaf-count.svg
-    jq -r --arg hash keccak256 -f contracts/test/benchmark/line-chart.jq contracts/snapshots/AppendGasBenchmark.json > contracts/docs/benchmark-keccak256-leaf-count.svg
+    jq -r --arg hash poseidon2 -f contracts/test/benchmark/line-chart.jq contracts/snapshots/AppendGasCurve.json > contracts/docs/benchmark-poseidon2-leaf-count.svg
+    jq -r --arg hash keccak256 -f contracts/test/benchmark/line-chart.jq contracts/snapshots/AppendGasCurve.json > contracts/docs/benchmark-keccak256-leaf-count.svg
 
 # Lint the contracts: forge lint, then solhint for the rules that forge lint lacks
 contracts-lint:

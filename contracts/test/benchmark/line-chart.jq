@@ -1,6 +1,6 @@
-# Writes the line chart of the README from `snapshots/AppendGasBenchmark.json`: the gas of an append of 1 leaf against
-# the leaf count, for the hash `$hash`: `jq -r --arg hash poseidon2 -f line-chart.jq AppendGasBenchmark.json`. The
-# README gives its title.
+# Writes the line chart of the README from `snapshots/AppendGasCurve.json`: the mean gas of the appends of 1 leaf against
+# the leaf count, for the hash `$hash`: `jq -r --arg hash poseidon2 -f line-chart.jq AppendGasCurve.json`. The README
+# gives its title.
 
 def commas: tostring | if length <= 3 then . else (.[:-3] | commas) + "," + .[-3:] end;
 
@@ -12,11 +12,11 @@ def short:
 def superscript:
   tostring | split("") | map({"0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹"}[.]) | join("");
 
-# The smallest of 1, 2, 2.5 and 5 times a power of ten that splits `$largest` into at most 4 steps.
+# The smallest of 1, 2, 2.5, 3 and 5 times a power of ten that splits `$largest` into at most 4 steps.
 def tickStep($largest):
   ($largest / 4) as $raw
   | pow(10; $raw | log10 | floor) as $magnitude
-  | [1, 2, 2.5, 5, 10][] | . * $magnitude | select(. >= $raw);
+  | [1, 2, 2.5, 3, 5, 10][] | . * $magnitude | select(. >= $raw);
 
 . as $gas
 | [4, 8, 12, 16, 20] as $exponents
@@ -24,27 +24,25 @@ def tickStep($largest):
 | [
     {key: "belt-1", class: "belt", name: "Merkle Mountain Belt"},
     {key: "growing-depth", class: "growing", name: "Growing-depth Merkle tree"},
-    {key: "fixed-depth-32", class: "other", label: "depth 32"},
     {key: "fixed-depth-24", class: "other", label: "depth 24"},
-    {key: "fixed-depth-20", class: "other", label: "depth 20"},
-    {key: "fixed-depth-16", class: "other", label: "depth 16"}
+    {key: "fixed-depth-16", class: "other", label: "depth 16"},
+    {key: "fixed-depth-8", class: "other", label: "depth 8"}
   ] as $series
-# The mean gas of the appends of 1 leaf after 2^exponent leaves, for the exponents at which the tree has room.
+# The mean gas of the appends of 1 leaf at each leaf count of the curve, with the exponent of the leaf count.
 | [
     $series[]
     | . as $tree
     | . + {points: [
-        $exponents[] as $exponent
-        | $gas["\($hash)/\($tree.key)/append-1/2^\($exponent)/mean"]
-        | select(. != null)
-        | {exponent: $exponent, gas: tonumber}
-      ]}
+        $gas | to_entries[]
+        | (.key | capture("^\($hash)/\($tree.key)/(?<count>[0-9]+)$")) as $match
+        | {exponent: ($match.count | tonumber | log2), gas: (.value | tonumber)}
+      ] | sort_by(.exponent)}
   ] as $lines
 | ([$lines[].points[].gas] | max) as $largestGas
 | ([tickStep($largestGas)] | first) as $step
 | ($largestGas / $step | ceil | . * $step) as $axisTop
-| def x($exponent): $left + ($exponent - $exponents[0]) / ($exponents[-1] - $exponents[0]) * ($right - $left) | round;
-  def y($gas): $bottom - $gas / $axisTop * ($bottom - $top) | round;
+| def x($exponent): ($left + ($exponent - $exponents[0]) / ($exponents[-1] - $exponents[0]) * ($right - $left)) * 10 | round / 10;
+  def y($gas): ($bottom - $gas / $axisTop * ($bottom - $top)) * 10 | round / 10;
   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 46 720 346\" width=\"720\" font-family=\"-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif\" font-size=\"13\">",
   "<style>",
   ".bg{fill:#ffffff}.text{fill:#1f2328}.muted{fill:#59636e}.grid{stroke:#d1d9e0}",
@@ -77,13 +75,15 @@ def tickStep($largest):
     $lines[]
     | . as $line
     | "<polyline class=\"\(.class)\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" points=\"\([.points[] | "\(x(.exponent)),\(y(.gas))"] | join(" "))\"/>",
-      (.points[] | "<circle class=\"dot-\($line.class)\" cx=\"\(x(.exponent))\" cy=\"\(y(.gas))\" r=\"4\" stroke-width=\"2\"/>")
+      (.points[-1] | "<circle class=\"dot-\($line.class)\" cx=\"\(x(.exponent))\" cy=\"\(y(.gas))\" r=\"4\" stroke-width=\"2\"/>")
   ),
   (
     $lines[]
     | select(.label)
     | .points[-1] as $last
-    | "<text class=\"muted value\" x=\"\(x($last.exponent))\" y=\"\(y($last.gas) - 9)\" font-size=\"12\" text-anchor=\"end\">\(.label)</text>"
+    # The highest point under the label, which is about 52 pixels wide.
+    | ([.points[] | select(x(.exponent) >= x($last.exponent) - 52) | .gas] | max) as $peak
+    | "<text class=\"muted value\" x=\"\(x($last.exponent))\" y=\"\(y($peak) - 9)\" font-size=\"12\" text-anchor=\"end\">\(.label)</text>"
   ),
   # The end values of the belt and the growing-depth tree, at least 15 pixels apart.
   (
