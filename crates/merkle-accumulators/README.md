@@ -1,13 +1,17 @@
-# merkle-accumulators
+# Merkle accumulators for Rust
 
-Two append-only Merkle accumulators that give the membership path of each leaf:
+Two append-only Merkle accumulators as Rust types. Each has one root that commits to all leaves, and keeps every node, so that it gives the membership path of each leaf.
 
 - `MerkleMountainBelt`: the Merkle Mountain Belt of Cevallos, Hambrock and Stewart ([arXiv 2511.13582](https://arxiv.org/abs/2511.13582)), in which the membership path of the $k$-th newest leaf has at most $2 \log_2 k + 3$ nodes.
 - `GrowingDepthMerkleTree`: a binary Merkle tree that adds a level each time it is full, in which a membership path holds one sibling for each level.
 
-With the default hasher, both give the same roots as the Solidity contracts of [merkle-accumulators](https://github.com/heueristik/merkle-accumulators).
+In the belt, the leaves are in mountains: perfect binary trees whose roots are their peaks. A range is a group of neighboring mountains, and its range node hashes their peaks from left to right. The root hashes the range nodes from left to right, and the belt node of a range is the result of that hash up to the range before it. The heights of the mountains do not grow toward the newest leaves, so the newest leaves have the shortest membership paths.
 
-## Getting Started
+In the tree, the empty leaf fills each position after the last leaf, and an empty subtree root is the root of a subtree of only empty leaves.
+
+The [merkle-accumulators](https://github.com/heueristik/merkle-accumulators) repository explains both accumulators, and has Solidity contracts that give the same roots with the default hasher.
+
+## Getting started
 
 ```toml
 [dependencies]
@@ -28,7 +32,9 @@ let path = tree.path(0)?;
 assert!(path.verify(&leaves[0], &tree.root()));
 ```
 
-Both types keep all leaves, so that they can give the membership path of each leaf. They take a hasher `H: NodeHasher`, which is `Keccak256Hasher` by default, and `H::EMPTY_LEAF` is the empty leaf of the tree.
+## Hashers
+
+Both types take a hasher `H: NodeHasher`, which is `Keccak256Hasher` by default. `H::hash_nodes` hashes two nodes into their parent, and `H::EMPTY_LEAF` is the empty leaf of the tree.
 
 ## Membership paths
 
@@ -36,9 +42,9 @@ The Solidity contracts do not store the leaves. To get the membership path of a 
 
 ## Benchmark
 
-`just crates-benchmark` times the operations with keccak256 nodes, writes the values to `target/criterion/` and draws the charts in `docs/`. These times are from an Apple M5 Pro.
+`just crates-benchmark` times the operations with keccak256 node hashes, writes the values to `target/criterion/` and draws the charts in `docs/`. These times are from an Apple M5 Pro.
 
-An append of 2<sup>16</sup> leaves to the empty accumulator takes 135 ns per leaf for the belt and 136 ns per leaf for the tree.
+An append of 2<sup>16</sup> leaves to an accumulator without leaves takes 135 ns per leaf for the belt and 136 ns per leaf for the tree.
 
 ### Time after 2<sup>20</sup> leaves
 
@@ -62,4 +68,4 @@ An append of 2<sup>16</sup> leaves to the empty accumulator takes 135 ns per lea
 
 ![Time of the path of the oldest leaf against the leaf count](docs/benchmark-path-of-the-oldest-leaf.svg)
 
-Both accumulators keep every node of their mountains or full subtrees, which takes about twice the memory of their leaves, so a path reads these siblings. For a path, the belt also bags the peaks and the range nodes to the left of the leaf, so the path of the newest leaf takes the longest.
+Both accumulators keep every node of their mountains or full subtrees, so a path reads these siblings and does not hash them again. These nodes are about twice as many as the leaves. For a path, the belt also hashes the peaks and the range nodes to the left of the leaf from left to right, so the path of the newest leaf takes the longest.

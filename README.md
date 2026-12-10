@@ -1,13 +1,20 @@
 # Merkle accumulators
 
-Two append-only Merkle accumulators for [Solidity](contracts/README.md) and [Rust](crates/merkle-accumulators/README.md): the Merkle Mountain Belt and a growing-depth Merkle tree. Each has one root that commits to all leaves, and a contract stores only the nodes that later appends need.
+Two append-only Merkle accumulators for Solidity and Rust: the Merkle Mountain Belt and a growing-depth Merkle tree. Each has one root that commits to all leaves, and a contract stores only the nodes that later appends need.
 
 | For $n$ leaves                                         | Merkle Mountain Belt                                  | Growing-depth Merkle tree                                            |
 | :----------------------------------------------------- | :---------------------------------------------------- | :------------------------------------------------------------------- |
-| Leaf capacity                                          | $2^{64} - 2$                                          | $2^{256} - 1$                                                        |
+| Maximum leaf count                                     | $2^{64} - 2$                                          | $2^{256} - 1$ in Solidity                                            |
 | Stored nodes, at most                                  | $3 \lfloor \log_2 (n + 1) \rfloor$: 3 per mountain    | $\lfloor \log_2 n \rfloor + 1$: 1 per level                          |
 | Node hashes per append of one leaf                     | $O(1)$ on average, $O(\log n)$ at most, with the root | $O(1)$ on average, $O(\log n)$ at most, and $O(\log n)$ for the root |
 | Nodes in the membership path of the $k$-th newest leaf | $\le 2 \log_2 k + 3$                                  | $\lfloor \log_2 n \rfloor + 1$                                       |
+
+## Packages
+
+- [Merkle accumulators for Solidity](contracts/README.md), in `contracts/`: the abstract contracts `MerkleMountainBelt` and `GrowingDepthMerkleTree`, as a Soldeer package.
+- [Merkle accumulators for Rust](crates/merkle-accumulators/README.md), in `crates/merkle-accumulators/`: the crate `merkle-accumulators`, which gives the membership path of each leaf, with the same roots as the contracts.
+
+`just check` runs every check that CI runs, for both packages and for the comparison of their roots.
 
 ## Merkle Mountain Belt
 
