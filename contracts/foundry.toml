@@ -8,6 +8,7 @@ via_ir = true
 optimizer_runs = 10_000
 bytecode_hash = "none"
 allow_internal_expect_revert = true
+no_match_contract = "Differential" # `just test-differential` runs these.
 
 src = "src"
 test = "test"
@@ -56,3 +57,9 @@ fail_on_revert = true
 [profile.ci]
 fuzz = { runs = 1_000 }
 verbosity = 3
+
+# Runs the Rust accumulators as a command, which `just test-differential` builds first.
+[profile.differential]
+match_contract = "Differential"
+no_match_contract = "^$" # Matches no contract, so that the filter of the default profile does not apply.
+ffi = true

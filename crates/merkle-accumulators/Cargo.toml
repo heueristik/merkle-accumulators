@@ -1,0 +1,17 @@
+[package]
+name = "merkle-accumulators"
+description = "Append-only Merkle accumulators: the Merkle Mountain Belt, in which recent leaves have short membership paths"
+version = { workspace = true }
+authors = { workspace = true }
+edition = { workspace = true }
+rust-version = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+
+[dependencies]
+alloy-primitives = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+rstest = { workspace = true }

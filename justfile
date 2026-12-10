@@ -6,7 +6,7 @@ default:
     @just --list
 
 # Run every check that CI runs
-check: contracts-check
+check: contracts-check crates-check test-differential
 
 # --- Contracts ---
 
@@ -26,7 +26,7 @@ contracts-clean:
 contracts-build *args:
     cd contracts && forge build {{ args }}
 
-# Run the contract tests
+# Run the contract tests, without the differential tests
 contracts-test *args:
     cd contracts && forge test {{ args }}
 
@@ -55,3 +55,35 @@ contracts-fmt *args:
 # Check the format of the contracts
 contracts-fmt-check:
     cd contracts && forge fmt --check
+
+# --- Crates ---
+
+# Build the crates
+crates-build *args:
+    cargo build --all-targets {{ args }}
+
+# Run the crate tests, with the known-answer tests of up to 15 million leaves
+crates-test *args:
+    cargo test --release {{ args }}
+
+# Run every crate check that CI runs
+crates-check: crates-fmt-check crates-lint crates-build crates-test
+
+# Lint the crates
+crates-lint:
+    cargo clippy --all-targets --no-deps -- -D warnings
+
+# Format the crates
+crates-fmt *args:
+    cargo fmt --all {{ args }}
+
+# Check the format of the crates
+crates-fmt-check:
+    cargo fmt --all -- --check
+
+# --- Both ---
+
+# Compare the roots of the contracts with the roots of the crates on random appends
+test-differential *args:
+    cargo build --release -p merkle-accumulators-ffi
+    cd contracts && FOUNDRY_PROFILE=differential forge test {{ args }}
