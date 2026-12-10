@@ -14,9 +14,9 @@ import {
     Poseidon2GrowingDepthTree
 } from "./BenchmarkTrees.sol";
 
-/// @dev Measures the gas of appends with Poseidon2 nodes and with keccak256 nodes, after 2^4 to 2^20 leaves. For
-/// Poseidon2, each tree fills with keccak256 nodes, which takes less time. A write of the value that a slot already
-/// holds uses less gas, so after the keccak256 fill the values can be slightly too high.
+/// @dev Measures the gas of appends with Poseidon2 node hashes and with keccak256 node hashes, after 2^4 to 2^20
+/// leaves. For Poseidon2, each tree fills with keccak256 node hashes, which takes less time. A write of the value that a
+/// slot already holds uses less gas, so after the keccak256 fill the values can be slightly too high.
 /// The profile `benchmark` runs each call of a test as its own transaction, so each append starts with cold storage.
 contract AppendGasBenchmark is Test {
     string internal constant _GROUP = "AppendGasBenchmark";
@@ -30,30 +30,40 @@ contract AppendGasBenchmark is Test {
     /// @dev The largest exponent of the start counts.
     uint256 internal constant _MAX_EXPONENT = 20;
 
-    function test_gas_of_the_belt_at_typical_size_1_with_poseidon2() public {
-        _benchmark("poseidon2/belt-1", new Keccak256Belt(1), address(new Poseidon2Belt(1)).code, _MAX_EXPONENT);
+    function test_gas_of_the_belt_at_typical_append_size_1_with_poseidon2() public {
+        _benchmark({
+            name: "poseidon2/belt-1",
+            tree: new Keccak256Belt(1),
+            poseidon2Code: address(new Poseidon2Belt(1)).code,
+            maxExponent: _MAX_EXPONENT
+        });
     }
 
-    function test_gas_of_the_belt_at_typical_size_4_with_poseidon2() public {
-        _benchmark("poseidon2/belt-4", new Keccak256Belt(4), address(new Poseidon2Belt(4)).code, _MAX_EXPONENT);
+    function test_gas_of_the_belt_at_typical_append_size_4_with_poseidon2() public {
+        _benchmark({
+            name: "poseidon2/belt-4",
+            tree: new Keccak256Belt(4),
+            poseidon2Code: address(new Poseidon2Belt(4)).code,
+            maxExponent: _MAX_EXPONENT
+        });
     }
 
     function test_gas_of_the_growing_depth_tree_with_poseidon2() public {
-        _benchmark(
-            "poseidon2/growing-depth",
-            new Keccak256GrowingDepthTree(true),
-            address(new Poseidon2GrowingDepthTree(true)).code,
-            _MAX_EXPONENT
-        );
+        _benchmark({
+            name: "poseidon2/growing-depth",
+            tree: new Keccak256GrowingDepthTree(true),
+            poseidon2Code: address(new Poseidon2GrowingDepthTree(true)).code,
+            maxExponent: _MAX_EXPONENT
+        });
     }
 
     function test_gas_of_the_growing_depth_tree_without_the_root_with_poseidon2() public {
-        _benchmark(
-            "poseidon2/growing-depth-without-root",
-            new Keccak256GrowingDepthTree(false),
-            address(new Poseidon2GrowingDepthTree(false)).code,
-            _MAX_EXPONENT
-        );
+        _benchmark({
+            name: "poseidon2/growing-depth-without-root",
+            tree: new Keccak256GrowingDepthTree(false),
+            poseidon2Code: address(new Poseidon2GrowingDepthTree(false)).code,
+            maxExponent: _MAX_EXPONENT
+        });
     }
 
     function test_gas_of_one_node_hash() public {
@@ -81,20 +91,34 @@ contract AppendGasBenchmark is Test {
         _benchmarkFixedDepthWithPoseidon2(32);
     }
 
-    function test_gas_of_the_belt_at_typical_size_1_with_keccak256() public {
-        _benchmark("keccak256/belt-1", new Keccak256Belt(1), "", _MAX_EXPONENT);
+    function test_gas_of_the_belt_at_typical_append_size_1_with_keccak256() public {
+        _benchmark({
+            name: "keccak256/belt-1", tree: new Keccak256Belt(1), poseidon2Code: "", maxExponent: _MAX_EXPONENT
+        });
     }
 
-    function test_gas_of_the_belt_at_typical_size_4_with_keccak256() public {
-        _benchmark("keccak256/belt-4", new Keccak256Belt(4), "", _MAX_EXPONENT);
+    function test_gas_of_the_belt_at_typical_append_size_4_with_keccak256() public {
+        _benchmark({
+            name: "keccak256/belt-4", tree: new Keccak256Belt(4), poseidon2Code: "", maxExponent: _MAX_EXPONENT
+        });
     }
 
     function test_gas_of_the_growing_depth_tree_with_keccak256() public {
-        _benchmark("keccak256/growing-depth", new Keccak256GrowingDepthTree(true), "", _MAX_EXPONENT);
+        _benchmark({
+            name: "keccak256/growing-depth",
+            tree: new Keccak256GrowingDepthTree(true),
+            poseidon2Code: "",
+            maxExponent: _MAX_EXPONENT
+        });
     }
 
     function test_gas_of_the_growing_depth_tree_without_the_root_with_keccak256() public {
-        _benchmark("keccak256/growing-depth-without-root", new Keccak256GrowingDepthTree(false), "", _MAX_EXPONENT);
+        _benchmark({
+            name: "keccak256/growing-depth-without-root",
+            tree: new Keccak256GrowingDepthTree(false),
+            poseidon2Code: "",
+            maxExponent: _MAX_EXPONENT
+        });
     }
 
     function test_gas_of_the_fixed_depth_tree_of_depth_16_with_keccak256() public {
@@ -132,8 +156,8 @@ contract AppendGasBenchmark is Test {
     }
 
     /// @dev Measures after 2^exponent leaves for the exponents 4, 8, ... up to `maxExponent`, so that a tree of depth
-    /// d, with `maxExponent` d - 1, has room for the appends. An empty `poseidon2Code` keeps the code of the tree, which
-    /// then fills with Poseidon2.
+    /// d, with `maxExponent` d - 1, has room for the appends. An empty `poseidon2Code` keeps the keccak256 code of the
+    /// tree, so the benchmark measures keccak256 node hashes.
     function _benchmark(string memory name, IBenchmarkTree tree, bytes memory poseidon2Code, uint256 maxExponent)
         internal
     {

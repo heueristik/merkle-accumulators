@@ -11,7 +11,7 @@ abstract contract FixedDepthMerkleTree {
 
     bytes32 internal constant _EMPTY_LEAF = bytes32(0);
 
-    /// @notice Sets up an empty tree.
+    /// @notice Sets up a tree without leaves.
     /// @param self The tree, which must not be set up yet.
     /// @param depth The number of levels below the root; the tree holds up to 2^depth leaves.
     function _setup(MerkleTree.Bytes32PushTree storage self, uint8 depth) internal {

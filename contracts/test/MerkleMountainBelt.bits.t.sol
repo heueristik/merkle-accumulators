@@ -4,12 +4,12 @@ pragma solidity ^0.8.30;
 import {Math} from "@openzeppelin-contracts-5.7.0/utils/math/Math.sol";
 import {Test} from "forge-std-1.17.0/src/Test.sol";
 
-import {ReferenceBelt} from "./ReferenceBelt.sol";
+import {ReferenceMerkleMountainBelt} from "./utils/ReferenceMerkleMountainBelt.sol";
 
 /// @dev Compares the bit functions of the belt with plain definitions that read one bit at a time, over the whole range
 /// of leaf counts. Mountain p, counted from the newest at position 0, has the height p plus bit p of the leaf count plus
 /// one; `test_plainHeight_matches_the_mountains_of_the_reference_up_to_1024` checks this definition.
-contract MerkleMountainBeltBitsTest is Test, ReferenceBelt {
+contract MerkleMountainBeltBitsTest is Test, ReferenceMerkleMountainBelt {
     function test_plainHeight_matches_the_mountains_of_the_reference_up_to_1024() public view {
         Mountains memory mountains;
         for (uint256 count = 1; count <= 1024; ++count) {

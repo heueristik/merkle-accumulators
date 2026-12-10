@@ -3,11 +3,11 @@ pragma solidity ^0.8.30;
 
 import {Bytes} from "@openzeppelin-contracts-5.7.0/utils/Bytes.sol";
 
-import {MerkleMountainBelt} from "../src/MerkleMountainBelt.sol";
+import {MerkleMountainBelt} from "../../src/MerkleMountainBelt.sol";
 
 /// @dev Computes the root of a Merkle Mountain Belt step by step as the paper defines it, with no stored nodes, no bit
 /// tricks, and the node hash of the belt. A test pushes each leaf, so that a root costs only the hashes of its bagging.
-abstract contract ReferenceBelt is MerkleMountainBelt {
+abstract contract ReferenceMerkleMountainBelt is MerkleMountainBelt {
     /// @dev The mountains after `leafCount` steps, from the oldest to the newest.
     struct Mountains {
         uint256 leafCount;

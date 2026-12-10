@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 pragma solidity ^0.8.30;
 
-import {GrowingDepthMerkleTree} from "../src/GrowingDepthMerkleTree.sol";
+import {GrowingDepthMerkleTree} from "../../src/GrowingDepthMerkleTree.sol";
 
 /// @dev Computes the root of a growing-depth Merkle tree from all its leaves, with no stored nodes and the node hash of
 /// the tree: the root of the perfect binary tree over the leaves and the empty leaves after them, with the smallest
 /// width above the leaf count.
 abstract contract ReferenceGrowingDepthMerkleTree is GrowingDepthMerkleTree {
+    error LeafNumberGivesTheEmptyLeaf(uint256 number);
+
     function _referenceRoot(bytes32[] memory leaves) internal view returns (bytes32 treeRoot) {
         uint256 width = 1;
         while (width <= leaves.length) {
@@ -28,6 +30,16 @@ abstract contract ReferenceGrowingDepthMerkleTree is GrowingDepthMerkleTree {
         treeRoot = nodes[0];
     }
 
+    /// @dev The leaves with the numbers from `first` to `first + count - 1`, none of them the empty leaf.
+    function _leaves(uint256 first, uint256 count) internal view returns (bytes32[] memory leaves) {
+        bytes32 emptyLeaf = _emptyLeaf();
+        leaves = new bytes32[](count);
+        for (uint256 i = 0; i < count; ++i) {
+            leaves[i] = _leaf(first + i);
+            if (leaves[i] == emptyLeaf) revert LeafNumberGivesTheEmptyLeaf(first + i);
+        }
+    }
+
     /// @dev The depth of the reference: the number of halvings from the width down to one node.
     function _referenceDepth(uint256 leafCount) internal pure returns (uint256 depth) {
         while (uint256(1) << depth <= leafCount) {
@@ -35,15 +47,7 @@ abstract contract ReferenceGrowingDepthMerkleTree is GrowingDepthMerkleTree {
         }
     }
 
-    /// @dev The leaves with the numbers from `first` to `first + count - 1`.
-    function _leaves(uint256 first, uint256 count) internal pure returns (bytes32[] memory leaves) {
-        leaves = new bytes32[](count);
-        for (uint256 i = 0; i < count; ++i) {
-            leaves[i] = _leaf(first + i);
-        }
-    }
-
-    /// @dev Leaf number i: keccak256 of i, which is never the empty leaf.
+    /// @dev Leaf number i: keccak256 of i.
     function _leaf(uint256 number) internal pure virtual returns (bytes32 leaf) {
         leaf = keccak256(abi.encode(number));
     }

@@ -4,9 +4,9 @@ pragma solidity ^0.8.30;
 import {Poseidon2T4} from "privacy-boost-protocol-62a8140/Poseidon2T4.sol";
 
 import {MerkleMountainBelt} from "../../src/MerkleMountainBelt.sol";
-import {Poseidon2Nodes} from "../Poseidon2Nodes.sol";
+import {Poseidon2Nodes} from "../utils/Poseidon2Nodes.sol";
 
-/// @dev A belt of Poseidon2 nodes, with the leaf check that a circuit over the BN254 scalar field needs.
+/// @dev A belt with Poseidon2 node hashes and the leaf check that a circuit over the BN254 scalar field needs.
 abstract contract Poseidon2MerkleMountainBelt is MerkleMountainBelt {
     error LeafNotInField(bytes32 leaf);
 

@@ -4,12 +4,12 @@ pragma solidity ^0.8.30;
 import {Math} from "@openzeppelin-contracts-5.7.0/utils/math/Math.sol";
 import {Test} from "forge-std-1.17.0/src/Test.sol";
 
-import {ReferenceBelt} from "./ReferenceBelt.sol";
+import {ReferenceMerkleMountainBelt} from "./utils/ReferenceMerkleMountainBelt.sol";
 
 /// @dev Appends the leaves of the code of the paper and compares the root with the roots that the authors publish in
 /// `src/cached-keccak-roots.edn` of https://github.com/w3f/merkle-mountain-belt-clj at commit 2290ed7. The crate
 /// `merkle-accumulators` also checks the roots after 5, 10 and 15 million leaves.
-contract MerkleMountainBeltKnownAnswerTest is Test, ReferenceBelt {
+contract MerkleMountainBeltKnownAnswerTest is Test, ReferenceMerkleMountainBelt {
     /// @dev The leaves of one external call; each call starts with empty memory, so memory does not grow with the count.
     uint256 internal constant _BATCH_SIZE = 1 << 14;
 

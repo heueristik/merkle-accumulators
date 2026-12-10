@@ -6,15 +6,20 @@ import {Poseidon2T4} from "privacy-boost-protocol-62a8140/Poseidon2T4.sol";
 
 import {MerkleMountainBelt} from "../src/MerkleMountainBelt.sol";
 import {Poseidon2MerkleMountainBelt} from "./mocks/Poseidon2MerkleMountainBelt.m.sol";
-import {NODE_DOMAIN} from "./Poseidon2Nodes.sol";
-import {ReferenceBelt} from "./ReferenceBelt.sol";
+import {NODE_DOMAIN} from "./utils/Poseidon2Nodes.sol";
+import {ReferenceMerkleMountainBelt} from "./utils/ReferenceMerkleMountainBelt.sol";
 
 /// @dev Overrides the node hash and the leaf check with those of Poseidon2. The reference computes its roots with the
 /// same hook, so a node that the belt hashes past the hook gives a different root.
-contract MerkleMountainBeltHooksTest is Test, ReferenceBelt, Poseidon2MerkleMountainBelt {
+contract MerkleMountainBeltHooksTest is Test, ReferenceMerkleMountainBelt, Poseidon2MerkleMountainBelt {
     Belt internal _belt;
 
-    function test_append_with_the_poseidon2_hook_matches_the_reference_for_each_leaf_count_up_to_300() public {
+    /// @dev An external call, so that a revert undoes the changes of the append.
+    function append(bytes32[] calldata leaves) external {
+        _append(_belt, leaves);
+    }
+
+    function test_append_with_the_poseidon2_hooks_matches_the_reference_for_each_leaf_count_up_to_300() public {
         Mountains memory mountains;
         for (uint256 count = 1; count <= 300; ++count) {
             bytes32 appendRoot = _appendNext(_belt, mountains, 1);
@@ -39,7 +44,7 @@ contract MerkleMountainBeltHooksTest is Test, ReferenceBelt, Poseidon2MerkleMoun
         leaves[2] = _leaf(3);
 
         vm.expectRevert(abi.encodeWithSelector(LeafNotInField.selector, leaves[1]));
-        _append(_belt, leaves);
+        this.append(leaves);
         assertEq(_leafCount(_belt), 0);
     }
 

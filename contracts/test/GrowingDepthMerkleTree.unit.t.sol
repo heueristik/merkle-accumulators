@@ -5,8 +5,8 @@ import {Test} from "forge-std-1.17.0/src/Test.sol";
 import {LibString} from "solady-0.1.26/src/utils/LibString.sol";
 
 import {GrowingDepthMerkleTree} from "../src/GrowingDepthMerkleTree.sol";
-import {ReferenceGrowingDepthMerkleTree} from "./ReferenceGrowingDepthMerkleTree.sol";
 import {EmptySubtreeRootTable} from "./utils/EmptySubtreeRootTable.sol";
+import {ReferenceGrowingDepthMerkleTree} from "./utils/ReferenceGrowingDepthMerkleTree.sol";
 
 /// @dev Runs with the default hooks; the test below runs the same tests with a table of empty subtree roots.
 contract GrowingDepthMerkleTreeTest is Test, ReferenceGrowingDepthMerkleTree {
@@ -19,12 +19,14 @@ contract GrowingDepthMerkleTreeTest is Test, ReferenceGrowingDepthMerkleTree {
         _append(_tree, leaves);
     }
 
-    function test_append_of_one_leaf_gives_the_keccak256_hash_of_the_leaf_and_the_empty_leaf() public {
-        bytes32[] memory leaves = _leaves(1, 1);
+    function testFuzz_root_of_one_leaf_is_the_keccak256_hash_of_the_leaf_and_the_empty_leaf(bytes32 leaf) public {
+        vm.assume(leaf != _emptyLeaf());
+        bytes32[] memory leaves = new bytes32[](1);
+        leaves[0] = leaf;
 
         _append(_tree, leaves);
 
-        assertEq(_root(_tree), keccak256(abi.encodePacked(leaves[0], _emptyLeaf())));
+        assertEq(_root(_tree), keccak256(abi.encodePacked(leaf, _emptyLeaf())));
         assertEq(_depth(_tree), 1);
     }
 
@@ -36,7 +38,7 @@ contract GrowingDepthMerkleTreeTest is Test, ReferenceGrowingDepthMerkleTree {
         assertEq(_root(_tree), keccak256(abi.encodePacked(bytes32(0), _emptyLeaf())));
     }
 
-    function test_append_of_two_leaves_adds_a_level_of_two_empty_leaves() public {
+    function test_root_of_two_leaves_hashes_the_leaves_with_two_empty_leaves() public {
         bytes32[] memory leaves = _leaves(1, 2);
         bytes32 left = keccak256(abi.encodePacked(leaves[0], leaves[1]));
         bytes32 right = keccak256(abi.encodePacked(_emptyLeaf(), _emptyLeaf()));
@@ -47,7 +49,7 @@ contract GrowingDepthMerkleTreeTest is Test, ReferenceGrowingDepthMerkleTree {
         assertEq(_depth(_tree), 2);
     }
 
-    function test_append_of_a_single_leaf_matches_the_reference_for_each_leaf_count_up_to_300() public {
+    function test_root_matches_the_reference_after_each_single_leaf_append_up_to_300() public {
         bytes32[] memory leaves = _leaves(1, 300);
         for (uint256 count = 1; count <= leaves.length; ++count) {
             _append(_tree, leaves[count - 1]);
@@ -101,7 +103,7 @@ contract GrowingDepthMerkleTreeTest is Test, ReferenceGrowingDepthMerkleTree {
         }
     }
 
-    function test_root_of_the_empty_tree_is_the_empty_leaf() public view {
+    function test_root_of_the_tree_without_leaves_is_the_empty_leaf() public view {
         assertEq(_root(_tree), _emptyLeaf());
         assertEq(_depth(_tree), 0);
     }
@@ -115,6 +117,10 @@ contract GrowingDepthMerkleTreeTableTest is GrowingDepthMerkleTreeTest {
 }
 
 contract GrowingDepthMerkleTreeHookDefaultsTest is Test, GrowingDepthMerkleTree {
+    function testFuzz_checkLeaf_accepts_every_leaf_by_default(bytes32 leaf) public view {
+        _checkLeaf(leaf);
+    }
+
     function test_emptyLeaf_is_the_keccak256_hash_of_the_tag_by_default() public view {
         assertEq(_emptyLeaf(), keccak256("merkle-accumulators.empty-leaf"));
     }
@@ -122,11 +128,11 @@ contract GrowingDepthMerkleTreeHookDefaultsTest is Test, GrowingDepthMerkleTree 
     function test_emptySubtreeRootTable_is_empty_by_default() public view {
         assertEq(_emptySubtreeRootTable().length, 0);
     }
+}
 
-    function test_emptySubtreeRootsTable_compute_hashes_two_copies_of_the_level_below_from_the_empty_leaf()
-        public
-        view
-    {
+/// @dev Computes the empty subtree roots with the default hooks of the tree.
+contract EmptySubtreeRootTableTest is Test, GrowingDepthMerkleTree {
+    function test_EmptySubtreeRootTable_compute_hashes_two_copies_of_the_level_below_from_the_empty_leaf() public view {
         bytes32[] memory roots = EmptySubtreeRootTable.compute(_hashNodes, _emptyLeaf(), 6);
 
         assertEq(roots.length, 6);
@@ -136,7 +142,7 @@ contract GrowingDepthMerkleTreeHookDefaultsTest is Test, GrowingDepthMerkleTree 
         }
     }
 
-    function test_emptySubtreeRootsTable_source_lists_each_root_as_a_hex_literal() public view {
+    function test_EmptySubtreeRootTable_source_lists_each_root_as_a_hex_literal() public view {
         bytes32[] memory roots = EmptySubtreeRootTable.compute(_hashNodes, _emptyLeaf(), 4);
         string memory source = EmptySubtreeRootTable.source(roots);
 

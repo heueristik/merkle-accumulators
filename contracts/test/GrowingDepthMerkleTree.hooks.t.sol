@@ -6,12 +6,13 @@ import {Poseidon2T4} from "privacy-boost-protocol-62a8140/Poseidon2T4.sol";
 
 import {GrowingDepthMerkleTree} from "../src/GrowingDepthMerkleTree.sol";
 import {Poseidon2GrowingDepthMerkleTree} from "./mocks/Poseidon2GrowingDepthMerkleTree.m.sol";
-import {NODE_DOMAIN} from "./Poseidon2Nodes.sol";
-import {ReferenceGrowingDepthMerkleTree} from "./ReferenceGrowingDepthMerkleTree.sol";
 import {EmptySubtreeRootTable} from "./utils/EmptySubtreeRootTable.sol";
+import {NODE_DOMAIN} from "./utils/Poseidon2Nodes.sol";
+import {ReferenceGrowingDepthMerkleTree} from "./utils/ReferenceGrowingDepthMerkleTree.sol";
 
 /// @dev Overrides the node hash, the leaf check, the empty leaf and the empty subtree roots with those of Poseidon2. The
-/// reference computes its roots with the same hook, so a node that the tree hashes past the hook gives another root.
+/// reference computes its roots with the same hook, so a node that the tree hashes past the hook gives a different
+/// root.
 contract GrowingDepthMerkleTreeHooksTest is Test, ReferenceGrowingDepthMerkleTree, Poseidon2GrowingDepthMerkleTree {
     Tree internal _tree;
 
@@ -20,7 +21,7 @@ contract GrowingDepthMerkleTreeHooksTest is Test, ReferenceGrowingDepthMerkleTre
         _append(_tree, leaves);
     }
 
-    function test_append_with_the_poseidon2_hooks_matches_the_reference_for_each_leaf_count_up_to_40() public {
+    function test_root_with_the_poseidon2_hooks_matches_the_reference_after_each_single_leaf_append_up_to_40() public {
         bytes32[] memory leaves = _leaves(1, 40);
         bytes32[] memory leaf = new bytes32[](1);
         for (uint256 count = 1; count <= leaves.length; ++count) {
@@ -30,7 +31,7 @@ contract GrowingDepthMerkleTreeHooksTest is Test, ReferenceGrowingDepthMerkleTre
         }
     }
 
-    function test_append_of_one_leaf_gives_the_poseidon2_hash_of_the_node_domain_the_leaf_and_the_empty_leaf() public {
+    function test_root_of_one_leaf_is_the_poseidon2_hash_of_the_node_domain_the_leaf_and_the_empty_leaf() public {
         bytes32[] memory leaves = _leaves(1, 1);
 
         bytes32 expected = bytes32(Poseidon2T4.hash3(NODE_DOMAIN, uint256(leaves[0]), uint256(_emptyLeaf())));
@@ -85,7 +86,7 @@ contract GrowingDepthMerkleTreeHooksTest is Test, ReferenceGrowingDepthMerkleTre
         table = super._emptySubtreeRootTable();
     }
 
-    /// @dev Leaf number i, reduced into the field; for these numbers it is never the empty leaf.
+    /// @dev Leaf number i, reduced into the field.
     function _leaf(uint256 number) internal pure override returns (bytes32 leaf) {
         leaf = bytes32(uint256(super._leaf(number)) % Poseidon2T4.PRIME);
     }

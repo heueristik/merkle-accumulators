@@ -8,13 +8,13 @@ import {GrowingDepthMerkleTree} from "../../src/GrowingDepthMerkleTree.sol";
 import {MerkleMountainBelt} from "../../src/MerkleMountainBelt.sol";
 import {Poseidon2GrowingDepthMerkleTree} from "../mocks/Poseidon2GrowingDepthMerkleTree.m.sol";
 import {Poseidon2MerkleMountainBelt} from "../mocks/Poseidon2MerkleMountainBelt.m.sol";
-import {Poseidon2Nodes} from "../Poseidon2Nodes.sol";
+import {Poseidon2Nodes} from "../utils/Poseidon2Nodes.sol";
 import {FixedDepthMerkleTree} from "./FixedDepthMerkleTree.sol";
 
 /// @dev A tree that the benchmark fills and then measures. The keccak256 and Poseidon2 versions of a tree have the same
-/// storage layout, so that `vm.etch` can change the hash of a tree after a keccak256 fill.
+/// storage layout, so that `vm.etch` can change the node hash of a tree after a keccak256 fill.
 interface IBenchmarkTree {
-    /// @dev Sets up the empty tree and returns the gas of the setup.
+    /// @dev Sets up the tree without leaves and returns the gas of the setup.
     function setup() external returns (uint256 gasUsed);
 
     /// @dev Appends the leaves `bytes32(first)` to `bytes32(first + count - 1)`.
@@ -31,8 +31,8 @@ abstract contract BenchmarkBelt is IBenchmarkTree, Poseidon2MerkleMountainBelt {
 
     Belt internal _belt;
 
-    constructor(uint256 typicalSize) {
-        _TYPICAL_APPEND_SIZE = typicalSize;
+    constructor(uint256 typicalAppendSize) {
+        _TYPICAL_APPEND_SIZE = typicalAppendSize;
     }
 
     function prefill(uint256 first, uint256 count) external override {
@@ -62,7 +62,7 @@ abstract contract BenchmarkBelt is IBenchmarkTree, Poseidon2MerkleMountainBelt {
 
 /// @dev The belt with the default hooks of `MerkleMountainBelt`, apart from the typical append size.
 contract Keccak256Belt is BenchmarkBelt {
-    constructor(uint256 typicalSize) BenchmarkBelt(typicalSize) {}
+    constructor(uint256 typicalAppendSize) BenchmarkBelt(typicalAppendSize) {}
 
     function _hashNodes(bytes32 left, bytes32 right) internal view override returns (bytes32 parent) {
         parent = MerkleMountainBelt._hashNodes(left, right);
@@ -74,7 +74,7 @@ contract Keccak256Belt is BenchmarkBelt {
 }
 
 contract Poseidon2Belt is BenchmarkBelt {
-    constructor(uint256 typicalSize) BenchmarkBelt(typicalSize) {}
+    constructor(uint256 typicalAppendSize) BenchmarkBelt(typicalAppendSize) {}
 }
 
 /// @dev The fixed-depth Merkle tree of a depth that the constructor sets, which holds up to 2^depth leaves.
@@ -165,7 +165,7 @@ abstract contract BenchmarkGrowingDepthTree is IBenchmarkTree, GrowingDepthMerkl
     }
 }
 
-/// @dev The tree with its default hooks, which hash with keccak256 and hash the empty subtree roots for the root.
+/// @dev The tree with its default hooks: keccak256 node hashes and no table of empty subtree roots.
 contract Keccak256GrowingDepthTree is BenchmarkGrowingDepthTree {
     // solhint-disable-next-line no-empty-blocks
     constructor(bool computesRoot) BenchmarkGrowingDepthTree(computesRoot) {}

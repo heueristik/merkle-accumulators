@@ -4,11 +4,11 @@ pragma solidity ^0.8.30;
 import {Poseidon2T4} from "privacy-boost-protocol-62a8140/Poseidon2T4.sol";
 
 import {GrowingDepthMerkleTree} from "../../src/GrowingDepthMerkleTree.sol";
-import {Poseidon2Nodes} from "../Poseidon2Nodes.sol";
+import {Poseidon2Nodes} from "../utils/Poseidon2Nodes.sol";
 
-/// @dev A growing-depth Merkle tree of Poseidon2 nodes, with the leaf check and the empty leaf that a circuit over the
-/// BN254 scalar field needs. It reads the empty subtree roots from a table that `EmptySubtreeRootTable` writes, because
-/// a Poseidon2 hash uses much gas.
+/// @dev A growing-depth Merkle tree with Poseidon2 node hashes, and the leaf check and the empty leaf that a circuit
+/// over the BN254 scalar field needs. It reads the empty subtree roots from a table that `EmptySubtreeRootTable`
+/// writes, because a Poseidon2 node hash uses much gas.
 abstract contract Poseidon2GrowingDepthMerkleTree is GrowingDepthMerkleTree {
     error LeafNotInField(bytes32 leaf);
 
