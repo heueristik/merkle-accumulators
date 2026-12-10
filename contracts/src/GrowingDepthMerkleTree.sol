@@ -97,8 +97,10 @@ abstract contract GrowingDepthMerkleTree {
     /// @notice Returns the empty leaf, which fills each position after the last leaf, is the root of the tree without
     /// leaves, and makes an append revert.
     /// @dev The default is keccak256 of "merkle-accumulators.empty-leaf"; an override must return a constant valid
-    /// input of `_hashNodes` with no known preimage and no default value, such as zero, so that no one can prove it
-    /// as a leaf.
+    /// input of `_hashNodes` that no application uses as a leaf, so no default value such as zero.
+    ///
+    /// IMPORTANT: A membership path proves the empty leaf at each position after the last leaf, so a verifier
+    /// must reject the empty leaf, whose default has a known keccak256 preimage.
     /// @return emptyLeaf The empty leaf.
     function _emptyLeaf() internal view virtual returns (bytes32 emptyLeaf) {
         emptyLeaf = keccak256("merkle-accumulators.empty-leaf");

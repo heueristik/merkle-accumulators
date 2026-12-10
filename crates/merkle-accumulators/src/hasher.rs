@@ -4,8 +4,8 @@ use alloy_primitives::{B256, b256, keccak256};
 pub trait NodeHasher {
     /// The leaf at each position after the last leaf of a growing-depth Merkle tree, which an append rejects and which is
     /// the root of the tree without leaves: by default keccak256 of `merkle-accumulators.empty-leaf`, as in the contract,
-    /// and in an override a valid input of `hash_nodes` that has no known preimage and is no default value such as zero,
-    /// so that no one can prove it as a leaf.
+    /// and in an override a valid input of `hash_nodes` that no application uses as a leaf, so no default value such as
+    /// zero; a membership path proves it at each position after the last leaf, so a verifier must reject it.
     const EMPTY_LEAF: B256 =
         b256!("0x82063550ebca97637206eb90ad91df25186e296ae36b21fa6c8cd4bbaff92178");
 

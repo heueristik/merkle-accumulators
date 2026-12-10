@@ -59,7 +59,7 @@ contract CommitmentAccumulator is GrowingDepthMerkleTree {
 
 The `_append` of the belt returns the new root, because the append computes it anyway. The `_append` of the tree does not, because its root hashes once on each level, so a contract calls `_root` only when it needs the root.
 
-The tree without leaves has the empty leaf as its root. An append of the empty leaf reverts with `EmptyLeaf`, because the tree could then have the same root as a tree with fewer leaves.
+The tree without leaves has the empty leaf as its root. An append of the empty leaf reverts with `EmptyLeaf`, because the tree could then have the same root as a tree with fewer leaves. A membership path proves the empty leaf at each position after the last leaf, so a verifier must reject the empty leaf.
 
 > [!WARNING]
 > With the default `_hashNodes`, no leaf may be the keccak256 hash of 64 bytes. Such a leaf allows a second preimage attack: it reads as an inner node, so a membership path proves each half of those bytes as a leaf that no one appended, and two belts with different leaves can have the same root. The contracts cannot check this rule. Compute each leaf as the hash of data that is not 64 bytes long, or with a hash function other than keccak256. The examples above append the values of their caller unchanged, so they are safe only with a trusted caller.
