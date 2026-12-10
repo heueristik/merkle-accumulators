@@ -8,6 +8,7 @@ via_ir = true
 optimizer_runs = 10_000
 bytecode_hash = "none"
 allow_internal_expect_revert = true
+deny = "warnings"
 no_match_contract = "Benchmark|Differential" # `just contracts-benchmark` and `just test-differential` run these.
 
 src = "src"
@@ -32,7 +33,7 @@ exclude_lints = [
     "internal-function-used-once", # Counts the call sites of `src` alone, because `ignore` hides those of the tests.
 ]
 ignore = [
-    "test/**/*.sol", # Relaxed the way `.solhint.other.json` relaxes them.
+    "test/**/*.sol", # forge lint checks only src/; solhint checks test/ with `.solhint.other.json`.
 ]
 
 [dependencies]

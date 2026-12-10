@@ -20,6 +20,8 @@ jobs:
     runs-on: macos-latest
     permissions:
       contents: read
+    env:
+      FOUNDRY_PROFILE: ci
 
     steps:
       - name: Checkout repository
@@ -54,22 +56,24 @@ jobs:
       - name: Install the contract tooling
         run: just contracts-tooling
 
-      - name: Lint contracts
-        run: just contracts-lint
-
       - name: Install Slither
         run: pip install slither-analyzer
 
       - name: Show Slither version
         run: slither --version
 
-      - name: Run Slither Static Analyzer
-        run: just contracts-static-analysis
-
+      # The steps run in the order of `just contracts-check`.
       - name: Run Forge fmt
         run: just contracts-fmt-check
 
+      - name: Lint contracts
+        run: just contracts-lint
+
+      - name: Run Slither Static Analyzer
+        run: just contracts-static-analysis
+
+      - name: Build contracts
+        run: just contracts-build
+
       - name: Run Forge tests
         run: just contracts-test
-        env:
-          FOUNDRY_PROFILE: ci

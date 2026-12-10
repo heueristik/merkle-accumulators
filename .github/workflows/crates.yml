@@ -64,6 +64,6 @@ jobs:
       - name: Install contract dependencies
         run: just contracts-deps
 
-      # The contracts call the Rust belt as a command and compare the roots.
+      # The contracts call merkle-accumulators-ffi as a command and compare the roots.
       - name: Run differential tests
         run: just test-differential

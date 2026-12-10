@@ -33,7 +33,7 @@ contracts-test *args:
 # Run every contract check that CI runs
 contracts-check: contracts-fmt-check contracts-lint contracts-static-analysis contracts-clean contracts-build contracts-test
 
-# Show the test coverage of contracts/src, for which the target is 100%
+# Show the test coverage of contracts/src
 contracts-coverage:
     cd contracts && forge coverage --ir-minimum --report summary --no-match-coverage '^(test|vendor)/'
 
@@ -48,8 +48,8 @@ contracts-benchmark:
 # Lint the contracts: forge lint, then solhint for the rules that forge lint lacks
 contracts-lint:
     cd contracts && forge lint --deny notes
-    cd contracts && bunx --bun solhint --config .solhint.json 'src/**/*.sol'
-    cd contracts && bunx --bun solhint --config .solhint.other.json 'test/**/*.sol'
+    cd contracts && bunx --bun solhint --max-warnings 0 --config .solhint.json 'src/**/*.sol'
+    cd contracts && bunx --bun solhint --max-warnings 0 --config .solhint.other.json 'test/**/*.sol'
 
 # Run slither on the contracts
 contracts-static-analysis:
@@ -74,15 +74,15 @@ crates-build *args:
 crates-test *args:
     cargo test --release {{ args }}
 
-# Time the append, the root and the membership paths of the crate, which writes its values to target/criterion/, and draw its charts in crates/merkle-accumulators/docs/
+# Run every crate check that CI runs
+crates-check: crates-fmt-check crates-lint crates-build crates-test
+
+# Run the timing benchmark, which writes its values to target/criterion/, and draw its charts in crates/merkle-accumulators/docs/
 crates-benchmark:
     cargo bench -p merkle-accumulators --bench timing
     jq -n -r --arg operation root -f crates/merkle-accumulators/benches/line-chart.jq target/criterion/*/*/*/new/estimates.json > crates/merkle-accumulators/docs/benchmark-root.svg
     jq -n -r --arg operation path-of-the-newest-leaf -f crates/merkle-accumulators/benches/line-chart.jq target/criterion/*/*/*/new/estimates.json > crates/merkle-accumulators/docs/benchmark-path-of-the-newest-leaf.svg
     jq -n -r --arg operation path-of-the-oldest-leaf -f crates/merkle-accumulators/benches/line-chart.jq target/criterion/*/*/*/new/estimates.json > crates/merkle-accumulators/docs/benchmark-path-of-the-oldest-leaf.svg
-
-# Run every crate check that CI runs
-crates-check: crates-fmt-check crates-lint crates-build crates-test
 
 # Lint the crates
 crates-lint:
