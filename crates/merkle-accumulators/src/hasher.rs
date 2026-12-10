@@ -1,7 +1,14 @@
-use alloy_primitives::{B256, keccak256};
+use alloy_primitives::{B256, b256, keccak256};
 
-/// Hashes two nodes of a belt into their parent.
+/// Hashes two nodes of a belt or a tree into their parent.
 pub trait NodeHasher {
+    /// The leaf at each position after the last leaf of a growing-depth Merkle tree, which is also the root of the tree
+    /// without leaves; an append rejects it. The default is keccak256 of `merkle-accumulators.empty-leaf`, as in the
+    /// contract. An override must be a valid input of `hash_nodes` with no known preimage and no default value, such
+    /// as zero, so that no one can prove it as a leaf.
+    const EMPTY_LEAF: B256 =
+        b256!("0x82063550ebca97637206eb90ad91df25186e296ae36b21fa6c8cd4bbaff92178");
+
     fn hash_nodes(left: &B256, right: &B256) -> B256;
 }
 
@@ -17,5 +24,18 @@ impl NodeHasher for Keccak256Hasher {
         both[..32].copy_from_slice(left.as_slice());
         both[32..].copy_from_slice(right.as_slice());
         keccak256(both)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn empty_leaf_is_the_keccak256_hash_of_the_tag_by_default() {
+        assert_eq!(
+            Keccak256Hasher::EMPTY_LEAF,
+            keccak256(b"merkle-accumulators.empty-leaf")
+        );
     }
 }

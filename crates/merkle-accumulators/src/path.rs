@@ -4,7 +4,7 @@ use alloy_primitives::B256;
 
 use crate::{Keccak256Hasher, NodeHasher};
 
-/// The siblings of the nodes from a leaf up to the root, which prove that the leaf is in a belt.
+/// The siblings of the nodes from a leaf up to the root, which prove that the leaf is in a belt or a tree.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct MembershipPath<H = Keccak256Hasher> {
     /// The siblings from the leaf up; the path of the only leaf of a belt is empty.

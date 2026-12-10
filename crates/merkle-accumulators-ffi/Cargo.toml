@@ -1,6 +1,6 @@
 [package]
 name = "merkle-accumulators-ffi"
-description = "The belt of merkle-accumulators as a command, which the differential contract tests call through the FFI of forge"
+description = "The belt and the growing-depth Merkle tree of merkle-accumulators as a command, which the differential contract tests call through the FFI of forge"
 version = { workspace = true }
 authors = { workspace = true }
 edition = { workspace = true }
