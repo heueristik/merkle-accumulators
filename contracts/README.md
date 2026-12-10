@@ -26,14 +26,14 @@ Inherit the contract of the accumulator. One contract can hold several belts or 
 ```solidity
 import {MerkleMountainBelt} from "merkle-accumulators-0.1.0/contracts/src/MerkleMountainBelt.sol";
 
-contract Registry is MerkleMountainBelt {
+contract CommitmentAccumulator is MerkleMountainBelt {
     Belt internal _belt;
 
-    event Registered(bytes32[] leaves, bytes32 root);
+    event CommitmentsAdded(bytes32[] commitments);
 
-    function register(bytes32[] memory leaves) external returns (bytes32 root) {
-        root = _append(_belt, leaves);
-        emit Registered(leaves, root);
+    function add(bytes32[] memory commitments) external returns (bytes32 root) {
+        root = _append(_belt, commitments);
+        emit CommitmentsAdded(commitments);
     }
 }
 ```
@@ -41,14 +41,14 @@ contract Registry is MerkleMountainBelt {
 ```solidity
 import {GrowingDepthMerkleTree} from "merkle-accumulators-0.1.0/contracts/src/GrowingDepthMerkleTree.sol";
 
-contract Registry is GrowingDepthMerkleTree {
+contract CommitmentAccumulator is GrowingDepthMerkleTree {
     Tree internal _tree;
 
-    event Registered(bytes32 leaf);
+    event CommitmentsAdded(bytes32[] commitments);
 
-    function register(bytes32 leaf) external {
-        _append(_tree, leaf);
-        emit Registered(leaf);
+    function add(bytes32[] memory commitments) external {
+        _append(_tree, commitments);
+        emit CommitmentsAdded(commitments);
     }
 
     function root() external view returns (bytes32 treeRoot) {
