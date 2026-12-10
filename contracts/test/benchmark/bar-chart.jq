@@ -10,10 +10,10 @@ def bar($x; $y; $width; $class):
   "<path class=\"\($class)\" d=\"M\($x),\($y)h\($width - 4)a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-\($width - 4)z\"/>";
 
 . as $gas
-| 276 as $barX | 350 as $barWidth | 24 as $rowPitch | 134 as $groupPitch | 102 as $firstHeaderY
+| 304 as $barX | 322 as $barWidth | 24 as $rowPitch | 134 as $groupPitch | 102 as $firstHeaderY
 | [
-    {key: "belt-1", label: "Merkle Mountain Belt, typical size 1", class: "belt", showsMax: true},
-    {key: "belt-4", label: "Merkle Mountain Belt, typical size 4", class: "belt", showsMax: true},
+    {key: "belt-1", label: "Merkle Mountain Belt, typical append size 1", class: "belt", showsMax: true},
+    {key: "belt-4", label: "Merkle Mountain Belt, typical append size 4", class: "belt", showsMax: true},
     {key: "growing-depth", label: "Growing-depth Merkle tree", class: "growing", showsMax: true},
     {key: "fixed-depth-32", label: "Fixed-depth Merkle tree, depth 32", class: "other", showsMax: false}
   ] as $trees

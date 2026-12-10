@@ -58,7 +58,7 @@ def tickStep($largest):
   "</style>",
   "<rect class=\"bg\" y=\"46\" width=\"720\" height=\"346\" rx=\"8\"/>",
   (
-    [{class: "belt", label: "Merkle Mountain Belt, typical size 1", x: 16}, {class: "growing", label: "Growing-depth Merkle tree", x: 280}, {class: "other", label: "Fixed-depth Merkle tree", x: 480}]
+    [{class: "belt", label: "Merkle Mountain Belt, typical append size 1", x: 16}, {class: "growing", label: "Growing-depth Merkle tree", x: 330}, {class: "other", label: "Fixed-depth Merkle tree", x: 530}]
     | .[]
     | "<line class=\"\(.class)\" x1=\"\(.x)\" y1=\"68\" x2=\"\(.x + 20)\" y2=\"68\" stroke-width=\"2\"/>",
       "<text class=\"muted\" x=\"\(.x + 26)\" y=\"72\" font-size=\"12\">\(.label)</text>"

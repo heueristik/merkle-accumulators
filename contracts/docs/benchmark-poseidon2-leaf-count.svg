@@ -11,11 +11,11 @@
 </style>
 <rect class="bg" y="46" width="720" height="346" rx="8"/>
 <line class="belt" x1="16" y1="68" x2="36" y2="68" stroke-width="2"/>
-<text class="muted" x="42" y="72" font-size="12">Merkle Mountain Belt, typical size 1</text>
-<line class="growing" x1="280" y1="68" x2="300" y2="68" stroke-width="2"/>
-<text class="muted" x="306" y="72" font-size="12">Growing-depth Merkle tree</text>
-<line class="other" x1="480" y1="68" x2="500" y2="68" stroke-width="2"/>
-<text class="muted" x="506" y="72" font-size="12">Fixed-depth Merkle tree</text>
+<text class="muted" x="42" y="72" font-size="12">Merkle Mountain Belt, typical append size 1</text>
+<line class="growing" x1="330" y1="68" x2="350" y2="68" stroke-width="2"/>
+<text class="muted" x="356" y="72" font-size="12">Growing-depth Merkle tree</text>
+<line class="other" x1="530" y1="68" x2="550" y2="68" stroke-width="2"/>
+<text class="muted" x="556" y="72" font-size="12">Fixed-depth Merkle tree</text>
 <line class="grid" x1="72" y1="336" x2="480" y2="336" stroke-width="1"/>
 <text class="muted value" x="64" y="340" font-size="12" text-anchor="end">0</text>
 <line class="grid" x1="72" y1="256" x2="480" y2="256" stroke-width="1"/>
