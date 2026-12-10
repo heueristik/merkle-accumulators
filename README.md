@@ -56,7 +56,7 @@ A growing-depth Merkle tree is a binary Merkle tree that adds a level each time 
 
 *Figure 2: A tree of 21 leaves (10101 in binary) has depth 5. The root hashes the stored left siblings of the one bits, on levels 0, 2 and 4, with empty subtree roots.*
 
-## Complexity
+## Growth with the leaf count
 
 | For $n$ leaves                                         | Merkle Mountain Belt                               | Growing-depth Merkle tree                        |
 | :----------------------------------------------------- | :------------------------------------------------- | :----------------------------------------------- |
