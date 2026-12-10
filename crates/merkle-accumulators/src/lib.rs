@@ -14,3 +14,8 @@ pub use error::Error;
 pub use growing_depth_tree::GrowingDepthMerkleTree;
 pub use hasher::{Keccak256Hasher, NodeHasher};
 pub use path::{MembershipPath, Sibling};
+
+/// Runs the Rust examples of the README as doctests.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeExamples;

@@ -15,21 +15,28 @@ The [merkle-accumulators](https://github.com/heueristik/merkle-accumulators) rep
 
 ```toml
 [dependencies]
+alloy-primitives = "1.7.3"
 merkle-accumulators = { git = "https://github.com/heueristik/merkle-accumulators.git", tag = "v0.1.0" }
 ```
 
 ```rust
-use merkle_accumulators::{GrowingDepthMerkleTree, MerkleMountainBelt};
+use alloy_primitives::{B256, keccak256};
+use merkle_accumulators::{Error, GrowingDepthMerkleTree, MerkleMountainBelt};
 
-let mut belt: MerkleMountainBelt = MerkleMountainBelt::default();
-belt.append(&leaves)?;
-let path = belt.path(0)?;
-assert!(path.verify(&leaves[0], &belt.root()));
+fn main() -> Result<(), Error> {
+    let leaves: Vec<B256> = (0u64..5).map(|number| keccak256(number.to_be_bytes())).collect();
 
-let mut tree: GrowingDepthMerkleTree = GrowingDepthMerkleTree::default();
-tree.append(&leaves)?;
-let path = tree.path(0)?;
-assert!(path.verify(&leaves[0], &tree.root()));
+    let mut belt: MerkleMountainBelt = MerkleMountainBelt::default();
+    belt.append(&leaves)?;
+    let path = belt.path(0)?;
+    assert!(path.verify(&leaves[0], &belt.root()));
+
+    let mut tree: GrowingDepthMerkleTree = GrowingDepthMerkleTree::default();
+    tree.append(&leaves)?;
+    let path = tree.path(0)?;
+    assert!(path.verify(&leaves[0], &tree.root()));
+    Ok(())
+}
 ```
 
 ## Hashers
