@@ -42,7 +42,7 @@ fn root_after_the_leaves_of_the_paper_equals_the_published_root(
         let last = leaf_count.min(first + BATCH_SIZE as u64 - 1);
         let batch: Vec<B256> = (first..=last).map(leaf).collect();
         belt.append(&batch)
-            .expect("the leaf count is below the maximum");
+            .expect("the append does not go past the maximum leaf count");
     }
 
     assert_eq!(belt.leaf_count(), leaf_count);

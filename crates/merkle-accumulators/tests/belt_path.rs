@@ -2,7 +2,7 @@ mod common;
 
 use merkle_accumulators::Error;
 
-use common::{belt, leaf};
+use common::{assert_verify_fails_on_each_changed_sibling, belt, leaf};
 
 #[test]
 fn path_of_each_leaf_verifies_against_the_root_for_each_leaf_count_up_to_300() {
@@ -11,10 +11,18 @@ fn path_of_each_leaf_verifies_against_the_root_for_each_leaf_count_up_to_300() {
         let root = belt.root();
         for index in 0..count {
             let path = belt.path(index).expect("the index is below the leaf count");
+            let k = count - index;
+            // `ilog2` rounds log2 down, so a path within this bound is also within 2 log2 k + 3.
+            let maximum_length = 2 * k.ilog2() + 3;
 
             assert!(
                 path.verify(&leaf(index + 1), &root),
                 "count {count} index {index}"
+            );
+            assert!(
+                path.siblings.len() <= maximum_length as usize,
+                "count {count} index {index}: the path of the {k}-th newest leaf has {} siblings, more than 2 ilog2 k + 3 = {maximum_length}",
+                path.siblings.len()
             );
         }
     }
@@ -27,25 +35,13 @@ fn verify_fails_on_a_path_with_a_changed_sibling_node_or_side() {
         let root = belt.root();
         for index in 0..count {
             let path = belt.path(index).expect("the index is below the leaf count");
-            assert!(
-                path.verify(&leaf(index + 1), &root),
-                "the unchanged path of count {count} index {index} verifies"
-            );
-            for position in 0..path.siblings.len() {
-                let mut changed_node = path.clone();
-                changed_node.siblings[position].node.0[0] ^= 0xff;
-                let mut changed_side = path.clone();
-                changed_side.siblings[position].is_left ^= true;
 
-                assert!(
-                    !changed_node.verify(&leaf(index + 1), &root),
-                    "count {count} index {index} sibling {position} node"
-                );
-                assert!(
-                    !changed_side.verify(&leaf(index + 1), &root),
-                    "count {count} index {index} sibling {position} side"
-                );
-            }
+            assert_verify_fails_on_each_changed_sibling(
+                &path,
+                &leaf(index + 1),
+                &root,
+                &format!("count {count} index {index}"),
+            );
         }
     }
 }
