@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 83 718 373" width="718" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+<style>
+.bg{fill:#ffffff}.text{fill:#1f2328}.muted{fill:#59636e}.brace{fill:none;stroke:#59636e;stroke-width:1.5}
+.e-mountain{stroke:#afb8c1}.e-range{stroke:#1a7f37}.e-belt{stroke:#bc4c00}
+.n-leaf,.n-inner{fill:#afb8c1}.n-peak{fill:#0969da}.n-range{fill:#1a7f37}.n-belt{fill:#bc4c00}
+.ring{fill:none;stroke:#1a7f37;stroke-width:2.5}.root{fill:none;stroke:#bc4c00;stroke-width:2}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117}.text{fill:#e6edf3}.muted{fill:#9198a1}.brace{stroke:#9198a1}
+.e-mountain{stroke:#3d444d}.e-range{stroke:#3fb950}.e-belt{stroke:#f0883e}
+.n-leaf,.n-inner{fill:#656c76}.n-peak{fill:#4493f8}.n-range{fill:#3fb950}.n-belt{fill:#f0883e}
+.ring{stroke:#3fb950}.root{stroke:#f0883e}}
+</style>
+<rect class="bg" x="0" y="83" width="718" height="373" rx="8"/>
+<path class="brace" d="M42.0,416.0 Q42.0,422.0 48.0,422.0 L254.0,422.0 Q260.0,422.0 260.0,428.0 Q260.0,422.0 266.0,422.0 L472.0,422.0 Q478.0,422.0 478.0,416.0"/>
+<text class="muted" x="260" y="443" text-anchor="middle">range 1</text>
+<path class="brace" d="M526.0,416.0 Q526.0,422.0 532.0,422.0 L565.0,422.0 Q571.0,422.0 571.0,428.0 Q571.0,422.0 577.0,422.0 L610.0,422.0 Q616.0,422.0 616.0,416.0"/>
+<text class="muted" x="571" y="443" text-anchor="middle">range 2</text>
+<path class="brace" d="M655.0,416.0 Q655.0,422.0 661.0,422.0 L664.0,422.0 Q670.0,422.0 670.0,428.0 Q670.0,422.0 676.0,422.0 L679.0,422.0 Q685.0,422.0 685.0,416.0"/>
+<text class="muted" x="670" y="443" text-anchor="middle">range 3</text>
+<line class="e-mountain" x1="48.0" y1="400.0" x2="61.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="74.0" y1="400.0" x2="61.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="100.0" y1="400.0" x2="113.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="126.0" y1="400.0" x2="113.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="152.0" y1="400.0" x2="165.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="178.0" y1="400.0" x2="165.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="204.0" y1="400.0" x2="217.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="230.0" y1="400.0" x2="217.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="61.0" y1="362.0" x2="87.0" y2="324.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="113.0" y1="362.0" x2="87.0" y2="324.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="165.0" y1="362.0" x2="191.0" y2="324.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="217.0" y1="362.0" x2="191.0" y2="324.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="87.0" y1="324.0" x2="139.0" y2="286.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="191.0" y1="324.0" x2="139.0" y2="286.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="290.0" y1="400.0" x2="303.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="316.0" y1="400.0" x2="303.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="342.0" y1="400.0" x2="355.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="368.0" y1="400.0" x2="355.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="394.0" y1="400.0" x2="407.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="420.0" y1="400.0" x2="407.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="446.0" y1="400.0" x2="459.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="472.0" y1="400.0" x2="459.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="303.0" y1="362.0" x2="329.0" y2="324.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="355.0" y1="362.0" x2="329.0" y2="324.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="407.0" y1="362.0" x2="433.0" y2="324.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="459.0" y1="362.0" x2="433.0" y2="324.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="329.0" y1="324.0" x2="381.0" y2="286.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="433.0" y1="324.0" x2="381.0" y2="286.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="532.0" y1="400.0" x2="545.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="558.0" y1="400.0" x2="545.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="584.0" y1="400.0" x2="597.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="610.0" y1="400.0" x2="597.0" y2="362.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="545.0" y1="362.0" x2="571.0" y2="324.0" stroke-width="1.5"/>
+<line class="e-mountain" x1="597.0" y1="362.0" x2="571.0" y2="324.0" stroke-width="1.5"/>
+<line class="e-range" x1="139.0" y1="286.0" x2="260.0" y2="225.2" stroke-width="2"/>
+<line class="e-range" x1="381.0" y1="286.0" x2="260.0" y2="225.2" stroke-width="2"/>
+<line class="e-belt" x1="260.0" y1="225.2" x2="415.5" y2="168.2" stroke-width="2"/>
+<line class="e-belt" x1="571.0" y1="324.0" x2="415.5" y2="168.2" stroke-width="2"/>
+<line class="e-belt" x1="415.5" y1="168.2" x2="542.8" y2="122.6" stroke-width="2"/>
+<line class="e-belt" x1="670.0" y1="400.0" x2="542.8" y2="122.6" stroke-width="2"/>
+<circle class="n-leaf" cx="48.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="74.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="100.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="126.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="152.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="178.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="204.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="230.0" cy="400.0" r="4.5"/>
+<circle class="n-inner" cx="61.0" cy="362.0" r="4.5"/>
+<circle class="n-inner" cx="113.0" cy="362.0" r="4.5"/>
+<circle class="n-inner" cx="165.0" cy="362.0" r="4.5"/>
+<circle class="n-inner" cx="217.0" cy="362.0" r="4.5"/>
+<circle class="n-inner" cx="87.0" cy="324.0" r="4.5"/>
+<circle class="n-inner" cx="191.0" cy="324.0" r="4.5"/>
+<circle class="n-peak" cx="139.0" cy="286.0" r="7"/>
+<circle class="n-leaf" cx="290.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="316.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="342.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="368.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="394.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="420.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="446.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="472.0" cy="400.0" r="4.5"/>
+<circle class="n-inner" cx="303.0" cy="362.0" r="4.5"/>
+<circle class="n-inner" cx="355.0" cy="362.0" r="4.5"/>
+<circle class="n-inner" cx="407.0" cy="362.0" r="4.5"/>
+<circle class="n-inner" cx="459.0" cy="362.0" r="4.5"/>
+<circle class="n-inner" cx="329.0" cy="324.0" r="4.5"/>
+<circle class="n-inner" cx="433.0" cy="324.0" r="4.5"/>
+<circle class="n-peak" cx="381.0" cy="286.0" r="7"/>
+<circle class="n-leaf" cx="532.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="558.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="584.0" cy="400.0" r="4.5"/>
+<circle class="n-leaf" cx="610.0" cy="400.0" r="4.5"/>
+<circle class="n-inner" cx="545.0" cy="362.0" r="4.5"/>
+<circle class="n-inner" cx="597.0" cy="362.0" r="4.5"/>
+<circle class="n-peak" cx="571.0" cy="324.0" r="7"/>
+<circle class="n-peak" cx="670.0" cy="400.0" r="7"/>
+<circle class="n-range" cx="260.0" cy="225.2" r="7"/>
+<circle class="ring" cx="571.0" cy="324.0" r="11"/>
+<circle class="ring" cx="670.0" cy="400.0" r="11"/>
+<circle class="n-belt" cx="415.5" cy="168.2" r="7"/>
+<circle class="n-belt" cx="542.8" cy="122.6" r="7"/>
+<circle class="root" cx="542.8" cy="122.6" r="12"/>
+<text class="text" x="560.8" y="126.6" font-weight="600">root</text>
+<circle class="n-leaf" cx="41" cy="106.60000000000002" r="6"/>
+<text class="text" x="53" y="110.60000000000002">leaf or mountain node</text>
+<circle class="n-peak" cx="41" cy="126.60000000000002" r="6"/>
+<text class="text" x="53" y="130.60000000000002">peak</text>
+<circle class="n-peak" cx="41" cy="146.60000000000002" r="4.5"/><circle class="ring" cx="41" cy="146.60000000000002" r="7.5"/>
+<text class="text" x="53" y="150.60000000000002">peak that is its range node</text>
+<circle class="n-range" cx="41" cy="166.60000000000002" r="6"/>
+<text class="text" x="53" y="170.60000000000002">range node</text>
+<circle class="n-belt" cx="41" cy="186.60000000000002" r="6"/>
+<text class="text" x="53" y="190.60000000000002">belt node</text>
+</svg>
