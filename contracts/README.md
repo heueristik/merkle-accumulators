@@ -76,7 +76,7 @@ Both contracts have hooks to override, and their NatSpec states the rules:
 
 ## Membership paths
 
-The contracts store only the nodes that later appends need, not the leaves, and emit no events. So a contract that inherits them must publish its leaves in order, as the `Registered` events above do. A client appends these leaves to a `MerkleMountainBelt` or `GrowingDepthMerkleTree` of the [merkle-accumulators](https://github.com/heueristik/merkle-accumulators) Rust crate, which gives the membership path of each leaf. Its default hasher matches the default `_hashNodes` and `_emptyLeaf`, so the `verify` function of the crate accepts the path against the root of the contract. The contracts do not verify paths.
+The contracts store only the nodes that later appends need, not the leaves, and emit no events. So a contract that inherits them must publish its leaves in order, as the `CommitmentsAdded` events above do. A client appends these leaves to a `MerkleMountainBelt` or `GrowingDepthMerkleTree` of the [merkle-accumulators](https://github.com/heueristik/merkle-accumulators) Rust crate, which gives the membership path of each leaf. Its default hasher matches the default `_hashNodes` and `_emptyLeaf`, so the `verify` function of the crate accepts the path against the root of the contract. The contracts do not verify paths.
 
 ## Benchmark
 
