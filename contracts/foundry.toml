@@ -8,7 +8,7 @@ via_ir = true
 optimizer_runs = 10_000
 bytecode_hash = "none"
 allow_internal_expect_revert = true
-no_match_contract = "Differential" # `just test-differential` runs these.
+no_match_contract = "Benchmark|Differential" # `just contracts-benchmark` and `just test-differential` run these.
 
 src = "src"
 test = "test"
@@ -57,6 +57,12 @@ fail_on_revert = true
 [profile.ci]
 fuzz = { runs = 1_000 }
 verbosity = 3
+
+[profile.benchmark]
+match_contract = "Benchmark"
+no_match_contract = "^$" # Matches no contract, so that the filter of the default profile does not apply.
+isolate = true           # Each call of a benchmark is its own transaction, so each append starts with cold storage.
+gas_limit = "max"        # The prefill of 2^20 leaves uses more gas than the default limit.
 
 # Runs the Rust accumulators as a command, which `just test-differential` builds first.
 [profile.differential]

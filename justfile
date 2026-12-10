@@ -26,7 +26,7 @@ contracts-clean:
 contracts-build *args:
     cd contracts && forge build {{ args }}
 
-# Run the contract tests, without the differential tests
+# Run the contract tests, without the differential tests and the benchmark
 contracts-test *args:
     cd contracts && forge test {{ args }}
 
@@ -36,6 +36,14 @@ contracts-check: contracts-fmt-check contracts-lint contracts-static-analysis co
 # Show the test coverage of contracts/src, for which the target is 100%
 contracts-coverage:
     cd contracts && forge coverage --ir-minimum --report summary --no-match-coverage '^(test|vendor)/'
+
+# Run the gas benchmark, which writes its values to contracts/snapshots/AppendGasBenchmark.json, and draw its charts in contracts/docs/
+contracts-benchmark:
+    cd contracts && FOUNDRY_PROFILE=benchmark forge test
+    jq -r --arg hash poseidon2 -f contracts/test/benchmark/bar-chart.jq contracts/snapshots/AppendGasBenchmark.json > contracts/docs/benchmark-poseidon2.svg
+    jq -r --arg hash keccak256 -f contracts/test/benchmark/bar-chart.jq contracts/snapshots/AppendGasBenchmark.json > contracts/docs/benchmark-keccak256.svg
+    jq -r --arg hash poseidon2 -f contracts/test/benchmark/line-chart.jq contracts/snapshots/AppendGasBenchmark.json > contracts/docs/benchmark-poseidon2-leaf-count.svg
+    jq -r --arg hash keccak256 -f contracts/test/benchmark/line-chart.jq contracts/snapshots/AppendGasBenchmark.json > contracts/docs/benchmark-keccak256-leaf-count.svg
 
 # Lint the contracts: forge lint, then solhint for the rules that forge lint lacks
 contracts-lint:

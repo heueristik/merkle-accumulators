@@ -68,3 +68,37 @@ Both contracts have hooks to override, and their NatSpec states the rules:
 ## Membership paths
 
 The contracts store only the nodes that later appends need, not the leaves, and emit no events. So a contract that inherits them must publish its leaves in order, as the `Registered` events above do. A client appends these leaves to a `MerkleMountainBelt` or `GrowingDepthMerkleTree` of the [merkle-accumulators](https://github.com/heueristik/merkle-accumulators) Rust crate, which gives the membership path of each leaf. Its default hasher matches the default `_hashNodes` and `_emptyLeaf`, so the path verifies against the root of the contract.
+
+## Benchmark
+
+The benchmark compares both accumulators with the fixed-depth `MerkleTree` of OpenZeppelin Contracts 5.7.0 at depths 16, 20, 24 and 32, with keccak256 and with Poseidon2 node hashes. With Poseidon2, the growing-depth tree reads its empty subtree roots from a table in its code.
+
+With keccak256, storage writes take most of the gas, and the growing-depth tree uses slightly less gas than the belt.
+
+With Poseidon2, the gas of the belt stays almost the same as the leaf count grows. The growing-depth tree hashes more nodes with each new level, and the fixed-depth tree hashes every level of its depth for each leaf.
+
+The charts show each append with the root after it. Without the root, an append of 1 leaf to the growing-depth tree after 2<sup>20</sup> leaves uses 12,780 gas with keccak256 and 48,782 gas with Poseidon2.
+
+### Gas per appended leaf after 2<sup>20</sup> leaves
+
+Mean of 1,024 appends, each with the root after it and with cold storage.
+
+**keccak256**, 78 gas per node hash:
+
+![Gas per appended leaf with keccak256 after 2^20 leaves](docs/benchmark-keccak256.svg)
+
+**Poseidon2**, 36,314 gas per node hash:
+
+![Gas per appended leaf with Poseidon2 after 2^20 leaves](docs/benchmark-poseidon2.svg)
+
+### Gas of an append of 1 leaf against the leaf count
+
+Mean of the appends after each leaf count, each with the root after it and with cold storage.
+
+**keccak256**:
+
+![Gas of an append of 1 leaf with keccak256 against the leaf count](docs/benchmark-keccak256-leaf-count.svg)
+
+**Poseidon2**:
+
+![Gas of an append of 1 leaf with Poseidon2 against the leaf count](docs/benchmark-poseidon2-leaf-count.svg)

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 720 346" width="720" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+<style>
+.bg{fill:#ffffff}.text{fill:#1f2328}.muted{fill:#59636e}.grid{stroke:#d1d9e0}
+.belt{stroke:#0969da}.growing{stroke:#bc4c00}.other{stroke:#8c959f}
+.dot-belt{fill:#0969da}.dot-growing{fill:#bc4c00}.dot-other{fill:#8c959f}.dot-belt,.dot-growing,.dot-other{stroke:#ffffff}
+.value{font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117}.text{fill:#e6edf3}.muted{fill:#9198a1}.grid{stroke:#3d444d}
+.belt{stroke:#4493f8}.growing{stroke:#db6d28}.other{stroke:#656c76}
+.dot-belt{fill:#4493f8}.dot-growing{fill:#db6d28}.dot-other{fill:#656c76}.dot-belt,.dot-growing,.dot-other{stroke:#0d1117}}
+</style>
+<rect class="bg" y="46" width="720" height="346" rx="8"/>
+<line class="belt" x1="16" y1="68" x2="36" y2="68" stroke-width="2"/>
+<text class="muted" x="42" y="72" font-size="12">Merkle Mountain Belt, typical size 1</text>
+<line class="growing" x1="280" y1="68" x2="300" y2="68" stroke-width="2"/>
+<text class="muted" x="306" y="72" font-size="12">Growing-depth Merkle tree</text>
+<line class="other" x1="480" y1="68" x2="500" y2="68" stroke-width="2"/>
+<text class="muted" x="506" y="72" font-size="12">Fixed-depth Merkle tree</text>
+<line class="grid" x1="72" y1="336" x2="480" y2="336" stroke-width="1"/>
+<text class="muted value" x="64" y="340" font-size="12" text-anchor="end">0</text>
+<line class="grid" x1="72" y1="256" x2="480" y2="256" stroke-width="1"/>
+<text class="muted value" x="64" y="260" font-size="12" text-anchor="end">100k</text>
+<line class="grid" x1="72" y1="176" x2="480" y2="176" stroke-width="1"/>
+<text class="muted value" x="64" y="180" font-size="12" text-anchor="end">200k</text>
+<line class="grid" x1="72" y1="96" x2="480" y2="96" stroke-width="1"/>
+<text class="muted value" x="64" y="100" font-size="12" text-anchor="end">300k</text>
+<text class="muted" x="72" y="356" font-size="12" text-anchor="middle">2⁴</text>
+<text class="muted" x="174" y="356" font-size="12" text-anchor="middle">2⁸</text>
+<text class="muted" x="276" y="356" font-size="12" text-anchor="middle">2¹²</text>
+<text class="muted" x="378" y="356" font-size="12" text-anchor="middle">2¹⁶</text>
+<text class="muted" x="480" y="356" font-size="12" text-anchor="middle">2²⁰</text>
+<text class="muted" x="276" y="378" font-size="12" text-anchor="middle">Leaves before the appends</text>
+<polyline class="belt" fill="none" stroke-width="2" stroke-linejoin="round" points="72,305 174,310 276,311 378,311 480,311"/>
+<circle class="dot-belt" cx="72" cy="305" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="174" cy="310" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="276" cy="311" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="378" cy="311" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="480" cy="311" r="4" stroke-width="2"/>
+<polyline class="growing" fill="none" stroke-width="2" stroke-linejoin="round" points="72,320 174,317 276,314 378,313 480,313"/>
+<circle class="dot-growing" cx="72" cy="320" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="174" cy="317" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="276" cy="314" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="378" cy="313" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="480" cy="313" r="4" stroke-width="2"/>
+<polyline class="other" fill="none" stroke-width="2" stroke-linejoin="round" points="72,154 174,162 276,166 378,166 480,166"/>
+<circle class="dot-other" cx="72" cy="154" r="4" stroke-width="2"/>
+<circle class="dot-other" cx="174" cy="162" r="4" stroke-width="2"/>
+<circle class="dot-other" cx="276" cy="166" r="4" stroke-width="2"/>
+<circle class="dot-other" cx="378" cy="166" r="4" stroke-width="2"/>
+<circle class="dot-other" cx="480" cy="166" r="4" stroke-width="2"/>
+<polyline class="other" fill="none" stroke-width="2" stroke-linejoin="round" points="72,201 174,209 276,213 378,213 480,213"/>
+<circle class="dot-other" cx="72" cy="201" r="4" stroke-width="2"/>
+<circle class="dot-other" cx="174" cy="209" r="4" stroke-width="2"/>
+<circle class="dot-other" cx="276" cy="213" r="4" stroke-width="2"/>
+<circle class="dot-other" cx="378" cy="213" r="4" stroke-width="2"/>
+<circle class="dot-other" cx="480" cy="213" r="4" stroke-width="2"/>
+<polyline class="other" fill="none" stroke-width="2" stroke-linejoin="round" points="72,224 174,232 276,236 378,236"/>
+<circle class="dot-other" cx="72" cy="224" r="4" stroke-width="2"/>
+<circle class="dot-other" cx="174" cy="232" r="4" stroke-width="2"/>
+<circle class="dot-other" cx="276" cy="236" r="4" stroke-width="2"/>
+<circle class="dot-other" cx="378" cy="236" r="4" stroke-width="2"/>
+<polyline class="other" fill="none" stroke-width="2" stroke-linejoin="round" points="72,248 174,256 276,260"/>
+<circle class="dot-other" cx="72" cy="248" r="4" stroke-width="2"/>
+<circle class="dot-other" cx="174" cy="256" r="4" stroke-width="2"/>
+<circle class="dot-other" cx="276" cy="260" r="4" stroke-width="2"/>
+<text class="muted value" x="480" y="157" font-size="12" text-anchor="end">depth 32</text>
+<text class="muted value" x="480" y="204" font-size="12" text-anchor="end">depth 24</text>
+<text class="muted value" x="378" y="227" font-size="12" text-anchor="end">depth 20</text>
+<text class="muted value" x="276" y="251" font-size="12" text-anchor="end">depth 16</text>
+<text class="text value" x="490" y="315" font-size="12">Merkle Mountain Belt 32k</text>
+<text class="text value" x="490" y="330" font-size="12">Growing-depth Merkle tree 29k</text>
+</svg>

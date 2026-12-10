@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 720 314" width="720" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+<style>
+.bg{fill:#ffffff}.text{fill:#1f2328}.muted{fill:#59636e}.belt{fill:#0969da}.belt-max{fill:#a8cbf3}.growing{fill:#bc4c00}.growing-max{fill:#f2c6a7}.other{fill:#8c959f}.axis{stroke:#d1d9e0}
+.value{font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117}.text{fill:#e6edf3}.muted{fill:#9198a1}.belt{fill:#4493f8}.belt-max{fill:#24456f}.growing{fill:#db6d28}.growing-max{fill:#5a2d10}.other{fill:#656c76}.axis{stroke:#3d444d}}
+</style>
+<rect class="bg" y="46" width="720" height="314" rx="8"/>
+<rect class="belt" x="16" y="62" width="12" height="12" rx="2"/>
+<rect class="growing" x="30" y="62" width="12" height="12" rx="2"/>
+<rect class="other" x="44" y="62" width="12" height="12" rx="2"/>
+<text class="muted" x="62" y="72" font-size="12">mean</text>
+<rect class="belt-max" x="110" y="62" width="12" height="12" rx="2"/>
+<rect class="growing-max" x="124" y="62" width="12" height="12" rx="2"/>
+<text class="muted" x="142" y="72" font-size="12">maximum</text>
+<text class="text" x="16" y="102" font-weight="600">Appends of 1 leaf</text>
+<line class="axis" x1="276" y1="110" x2="276" y2="204" stroke-width="1"/>
+<text class="text" x="16" y="125">Merkle Mountain Belt, typical size 1</text>
+<path class="belt-max" d="M276,114h129a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-129z"/>
+<path class="belt" d="M276,114h41a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-41z"/>
+<text class="text value" x="417" y="125" font-size="12">175k (max 513k)</text>
+<text class="text" x="16" y="149">Merkle Mountain Belt, typical size 4</text>
+<path class="belt-max" d="M276,138h128a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-128z"/>
+<path class="belt" d="M276,138h60a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-60z"/>
+<text class="text value" x="416" y="149" font-size="12">247k (max 509k)</text>
+<text class="text" x="16" y="173">Growing-depth Merkle tree</text>
+<path class="growing-max" d="M276,162h202a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-202z"/>
+<path class="growing" d="M276,162h199a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-199z"/>
+<text class="text value" x="490" y="173" font-size="12">784k (max 795k)</text>
+<text class="text" x="16" y="197">Fixed-depth Merkle tree, depth 32</text>
+<path class="other" d="M276,186h346a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-346z"/>
+<text class="text value" x="634" y="197" font-size="12">1,351k</text>
+<text class="text" x="16" y="236" font-weight="600">Appends of 4 leaves</text>
+<line class="axis" x1="276" y1="244" x2="276" y2="338" stroke-width="1"/>
+<text class="text" x="16" y="259">Merkle Mountain Belt, typical size 1</text>
+<path class="belt-max" d="M276,248h42a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-42z"/>
+<path class="belt" d="M276,248h20a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-20z"/>
+<text class="text value" x="330" y="259" font-size="12">94k (max 178k)</text>
+<text class="text" x="16" y="283">Merkle Mountain Belt, typical size 4</text>
+<path class="belt-max" d="M276,272h42a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-42z"/>
+<path class="belt" d="M276,272h20a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-20z"/>
+<text class="text value" x="330" y="283" font-size="12">92k (max 177k)</text>
+<text class="text" x="16" y="307">Growing-depth Merkle tree</text>
+<path class="growing-max" d="M276,296h51a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-51z"/>
+<path class="growing" d="M276,296h50a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-50z"/>
+<text class="text value" x="339" y="307" font-size="12">208k (max 211k)</text>
+<text class="text" x="16" y="331">Fixed-depth Merkle tree, depth 32</text>
+<path class="other" d="M276,320h307a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-307z"/>
+<text class="text value" x="595" y="331" font-size="12">1,202k</text>
+</svg>
