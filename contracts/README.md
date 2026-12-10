@@ -61,11 +61,14 @@ The `_append` of the belt returns the new root, because the append computes it a
 
 The tree without leaves has the empty leaf as its root. An append of the empty leaf reverts with `EmptyLeaf`, because the tree could then have the same root as a tree with fewer leaves.
 
+> [!WARNING]
+> With the default `_hashNodes`, no leaf may be the keccak256 hash of 64 bytes. Such a leaf allows a second preimage attack: it reads as an inner node, so a membership path proves each half of those bytes as a leaf that no one appended, and two belts with different leaves can have the same root. The contracts cannot check this rule. Compute each leaf as the hash of data that is not 64 bytes long, or with a hash function other than keccak256. The examples above append the values of their caller unchanged, so they are safe only with a trusted caller.
+
 ## Hooks
 
 Both contracts have hooks to override, and their NatSpec states the rules:
 
-- `_hashNodes`, in both: hashes two nodes into their parent. The default is keccak256 of the 64 bytes of both nodes.
+- `_hashNodes`, in both: hashes two nodes into their parent. The default is keccak256 of the 64 bytes of both nodes, so no leaf may be the keccak256 hash of 64 bytes.
 - `_checkLeaf`, in both: reverts on a leaf that must not be added. The default accepts every leaf.
 - `_typicalAppendSize`, in the belt: the append size for which the belt stores its range and belt nodes. The root does not depend on it. The default is 1.
 - `_emptyLeaf`, in the tree: the leaf at each position after the last leaf. The default is keccak256 of `merkle-accumulators.empty-leaf`.

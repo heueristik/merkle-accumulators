@@ -47,6 +47,9 @@ Both types take a hasher `H: NodeHasher`, which is `Keccak256Hasher` by default.
 
 The Solidity contracts do not store the leaves. To get the membership path of a leaf, append all leaves in the order of the contract, for example from its events, and call `path(index)`. If the contract keeps the default node hash and empty leaf, the path from the default `Keccak256Hasher` verifies against the root of the contract; for other hooks, implement `NodeHasher` with the same node hash and empty leaf.
 
+> [!WARNING]
+> `verify` checks only that the leaf and the siblings hash to the root, so an inner node verifies with the rest of a path. With `Keccak256Hasher`, no leaf may be the keccak256 hash of 64 bytes. Such a leaf allows a second preimage attack: it reads as an inner node, so a path proves each half of those bytes as a leaf that no one appended, and two belts with different leaves can have the same root. Compute each leaf as the hash of data that is not 64 bytes long, or with a hash function other than keccak256.
+
 ## Benchmark
 
 `just crates-benchmark` times the operations with keccak256 node hashes, writes the values to `target/criterion/` and draws the charts in `docs/`. These times are from an Apple M5 Pro.

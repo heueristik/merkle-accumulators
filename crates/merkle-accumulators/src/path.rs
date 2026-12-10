@@ -31,7 +31,8 @@ impl<H: NodeHasher> MembershipPath<H> {
         }
     }
 
-    /// Returns true if the root that the leaf and the siblings give is `root`.
+    /// Returns true if the root that the leaf and the siblings give is `root`; an inner node in place of the leaf gives
+    /// `root` too, with the rest of a path.
     #[must_use]
     pub fn verify(&self, leaf: &B256, root: &B256) -> bool {
         let computed_root = self.siblings.iter().fold(*leaf, |node, sibling| {

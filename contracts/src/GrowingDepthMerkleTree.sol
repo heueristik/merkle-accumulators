@@ -10,6 +10,10 @@ import {LibBytes} from "solady-0.1.26/src/utils/LibBytes.sol";
 /// @notice An append-only list of leaves with a root that commits to all leaves: a Merkle tree that adds leaves from
 /// left to right and adds a level each time it is full, so that its depth is the bit length of the leaf count.
 /// @dev The tree stores one left sibling for each level instead of its leaves.
+///
+/// WARNING: With the default `_hashNodes`, a leaf that is the keccak256 hash of 64 bytes allows a second preimage
+/// attack, because it reads as an inner node and a membership path then proves each half of those bytes as a leaf, so
+/// compute each leaf as the hash of data that is not 64 bytes long, or with a hash function other than keccak256.
 abstract contract GrowingDepthMerkleTree {
     /// @notice The tree state: the leaf count and the left sibling of each level.
     /// @dev The left sibling of a level is valid only if the bit of that level in the leaf count is one.

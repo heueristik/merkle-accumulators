@@ -12,6 +12,10 @@ import {LibBit} from "solady-0.1.26/src/utils/LibBit.sol";
 /// arXiv 2511.13582).
 /// @dev The belt stores the peaks, and only those range and belt nodes that an append of `_typicalAppendSize()` leaves
 /// does not change.
+///
+/// WARNING: With the default `_hashNodes`, a leaf that is the keccak256 hash of 64 bytes allows a second preimage
+/// attack, because it reads as an inner node and a membership path then proves each half of those bytes as a leaf, so
+/// compute each leaf as the hash of data that is not 64 bytes long, or with a hash function other than keccak256.
 abstract contract MerkleMountainBelt {
     /// @notice The nodes of the mountain in one slot: its peak, and the range and belt nodes that end at it.
     /// @dev A range node or belt node is valid only for the mountains that `_sharedMountainCount` counts.

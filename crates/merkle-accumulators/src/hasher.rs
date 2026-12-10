@@ -14,7 +14,7 @@ pub trait NodeHasher {
 }
 
 /// Hashes the 64 bytes of both nodes with keccak256, as the code of the paper does; a leaf must not be the keccak256
-/// hash of 64 bytes, or a path can prove an inner node as a leaf.
+/// hash of 64 bytes, or it reads as an inner node and a path proves each half of those bytes as a leaf.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Keccak256Hasher;
 
