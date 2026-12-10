@@ -30,9 +30,9 @@
 <text class="muted" x="378" y="356" font-size="12" text-anchor="middle">2¹⁶</text>
 <text class="muted" x="480" y="356" font-size="12" text-anchor="middle">2²⁰</text>
 <text class="muted" x="276" y="378" font-size="12" text-anchor="middle">Leaves before the appends</text>
-<polyline class="belt" fill="none" stroke-width="2" stroke-linejoin="round" points="72,305 174,310 276,311 378,311 480,311"/>
-<circle class="dot-belt" cx="72" cy="305" r="4" stroke-width="2"/>
-<circle class="dot-belt" cx="174" cy="310" r="4" stroke-width="2"/>
+<polyline class="belt" fill="none" stroke-width="2" stroke-linejoin="round" points="72,309 174,311 276,311 378,311 480,311"/>
+<circle class="dot-belt" cx="72" cy="309" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="174" cy="311" r="4" stroke-width="2"/>
 <circle class="dot-belt" cx="276" cy="311" r="4" stroke-width="2"/>
 <circle class="dot-belt" cx="378" cy="311" r="4" stroke-width="2"/>
 <circle class="dot-belt" cx="480" cy="311" r="4" stroke-width="2"/>
@@ -67,6 +67,6 @@
 <text class="muted value" x="480" y="204" font-size="12" text-anchor="end">depth 24</text>
 <text class="muted value" x="378" y="227" font-size="12" text-anchor="end">depth 20</text>
 <text class="muted value" x="276" y="251" font-size="12" text-anchor="end">depth 16</text>
-<text class="text value" x="490" y="315" font-size="12">Merkle Mountain Belt 32k</text>
+<text class="text value" x="490" y="315" font-size="12">Merkle Mountain Belt 31k</text>
 <text class="text value" x="490" y="330" font-size="12">Growing-depth Merkle tree 29k</text>
 </svg>

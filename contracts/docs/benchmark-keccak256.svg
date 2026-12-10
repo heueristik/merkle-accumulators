@@ -16,13 +16,13 @@
 <text class="text" x="16" y="102" font-weight="600">Appends of 1 leaf</text>
 <line class="axis" x1="304" y1="110" x2="304" y2="204" stroke-width="1"/>
 <text class="text" x="16" y="125">Merkle Mountain Belt, typical append size 1</text>
-<path class="belt-max" d="M304,114h172a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-172z"/>
+<path class="belt-max" d="M304,114h121a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-121z"/>
 <path class="belt" d="M304,114h44a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-44z"/>
-<text class="text value" x="488" y="125" font-size="12">32k (max 116k)</text>
+<text class="text value" x="437" y="125" font-size="12">31k (max 83k)</text>
 <text class="text" x="16" y="149">Merkle Mountain Belt, typical append size 4</text>
-<path class="belt-max" d="M304,138h163a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-163z"/>
-<path class="belt" d="M304,138h48a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-48z"/>
-<text class="text value" x="479" y="149" font-size="12">34k (max 110k)</text>
+<path class="belt-max" d="M304,138h115a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-115z"/>
+<path class="belt" d="M304,138h47a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-47z"/>
+<text class="text value" x="431" y="149" font-size="12">34k (max 79k)</text>
 <text class="text" x="16" y="173">Growing-depth Merkle tree</text>
 <path class="growing-max" d="M304,162h58a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-58z"/>
 <path class="growing" d="M304,162h40a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-40z"/>
@@ -33,13 +33,13 @@
 <text class="text" x="16" y="236" font-weight="600">Appends of 4 leaves</text>
 <line class="axis" x1="304" y1="244" x2="304" y2="338" stroke-width="1"/>
 <text class="text" x="16" y="259">Merkle Mountain Belt, typical append size 1</text>
-<path class="belt-max" d="M304,248h42a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-42z"/>
+<path class="belt-max" d="M304,248h34a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-34z"/>
 <path class="belt" d="M304,248h16a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-16z"/>
-<text class="text value" x="358" y="259" font-size="12">13k (max 31k)</text>
+<text class="text value" x="350" y="259" font-size="12">13k (max 25k)</text>
 <text class="text" x="16" y="283">Merkle Mountain Belt, typical append size 4</text>
-<path class="belt-max" d="M304,272h41a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-41z"/>
+<path class="belt-max" d="M304,272h33a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-33z"/>
 <path class="belt" d="M304,272h14a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-14z"/>
-<text class="text value" x="357" y="283" font-size="12">12k (max 30k)</text>
+<text class="text value" x="349" y="283" font-size="12">12k (max 25k)</text>
 <text class="text" x="16" y="307">Growing-depth Merkle tree</text>
 <path class="growing-max" d="M304,296h16a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-16z"/>
 <path class="growing" d="M304,296h12a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-12z"/>

@@ -12,7 +12,7 @@ Gas of an append of 1 leaf after 2<sup>20</sup> leaves, with the root after it: 
 
 | Accumulator               |                   keccak256 |                Poseidon2 |
 | :------------------------ | --------------------------: | -----------------------: |
-| Merkle Mountain Belt      |                      31,847 |              **174,831** |
+| Merkle Mountain Belt      |                      31,497 |              **174,480** |
 | Growing-depth Merkle tree | **29,221**[^tree-keccak256] | 783,747[^tree-poseidon2] |
 | OZ `MerkleTree`, depth 32 |                     212,816 |                1,350,614 |
 

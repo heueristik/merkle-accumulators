@@ -18,7 +18,7 @@
 <text class="text" x="16" y="125">Merkle Mountain Belt, typical append size 1</text>
 <path class="belt-max" d="M304,114h118a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-118z"/>
 <path class="belt" d="M304,114h38a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-38z"/>
-<text class="text value" x="434" y="125" font-size="12">175k (max 513k)</text>
+<text class="text value" x="434" y="125" font-size="12">174k (max 513k)</text>
 <text class="text" x="16" y="149">Merkle Mountain Belt, typical append size 4</text>
 <path class="belt-max" d="M304,138h117a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-117z"/>
 <path class="belt" d="M304,138h55a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-55z"/>

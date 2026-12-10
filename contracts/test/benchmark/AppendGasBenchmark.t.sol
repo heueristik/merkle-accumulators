@@ -27,6 +27,10 @@ contract AppendGasBenchmark is Test {
     /// @dev The most leaves of one prefill transaction.
     uint256 internal constant _PREFILL_BATCH_SIZE = 128;
 
+    /// @dev The leaves before each start count that the prefill appends one at a time, because a batch stores only the
+    /// nodes after its last leaf, so that the measured appends would write lower node slots for the first time.
+    uint256 internal constant _SINGLE_APPEND_COUNT = 1024;
+
     /// @dev The largest exponent of the start counts.
     uint256 internal constant _MAX_EXPONENT = 20;
 
@@ -171,13 +175,22 @@ contract AppendGasBenchmark is Test {
         uint256 leafCount = 0;
         for (uint256 exponent = 4; exponent <= Math.min(maxExponent, _MAX_EXPONENT); exponent += 4) {
             uint256 startCount = 1 << exponent;
-            while (leafCount < startCount) {
-                uint256 batchSize = Math.min(_PREFILL_BATCH_SIZE, startCount - leafCount);
-                tree.prefill(leafCount + 1, batchSize);
-                leafCount += batchSize;
-            }
+            _prefill(tree, leafCount, startCount);
+            leafCount = startCount;
             _measure({name: name, tree: tree, poseidon2Code: poseidon2Code, exponent: exponent, size: 1});
             _measure({name: name, tree: tree, poseidon2Code: poseidon2Code, exponent: exponent, size: 4});
+        }
+    }
+
+    /// @dev Appends the leaves `bytes32(leafCount + 1)` to `bytes32(newLeafCount)`, the last `_SINGLE_APPEND_COUNT` of
+    /// them one at a time.
+    function _prefill(IBenchmarkTree tree, uint256 leafCount, uint256 newLeafCount) internal {
+        uint256 batchEnd = Math.max(leafCount, Math.saturatingSub(newLeafCount, _SINGLE_APPEND_COUNT));
+        for (uint256 count = leafCount; count < batchEnd; count += _PREFILL_BATCH_SIZE) {
+            tree.prefill(count + 1, Math.min(_PREFILL_BATCH_SIZE, batchEnd - count));
+        }
+        for (uint256 count = batchEnd; count < newLeafCount; ++count) {
+            tree.prefill(count + 1, 1);
         }
     }
 
