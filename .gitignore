@@ -1,0 +1,14 @@
+# Directories
+cache/
+out/
+dependencies/
+node_modules/
+target/
+.vscode/*
+!.vscode/settings.json
+.idea/
+
+# Files
+*.env
+.DS_Store
+README.md.new

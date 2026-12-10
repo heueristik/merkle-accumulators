@@ -1,0 +1,4 @@
+{
+  "filter_paths": "dependencies/|test/|vendor/",
+  "foundry_compile_all": true
+}
