@@ -146,6 +146,10 @@ abstract contract MerkleMountainBelt {
     /// @param left The left node.
     /// @param right The right node.
     /// @dev The default is keccak256 of the 64 bytes of both nodes, so no leaf may be the keccak256 hash of 64 bytes.
+    ///
+    /// IMPORTANT: An override must be collision resistant and must not change while a belt holds leaves; if it
+    /// reduces its inputs modulo a prime, as a field hash does, `_checkLeaf` must reject each leaf that is not below
+    /// the prime, or two lists of leaves can have the same root.
     /// @return parent The parent node.
     function _hashNodes(bytes32 left, bytes32 right) internal view virtual returns (bytes32 parent) {
         parent = EfficientHashLib.hash(left, right);
