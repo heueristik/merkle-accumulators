@@ -1,4 +1,4 @@
-//! Times the append, the root and the membership paths of both accumulators with keccak256 nodes.
+//! Times the append, the root and the membership paths of both accumulators with keccak256 node hashes.
 
 use std::hint::black_box;
 
@@ -9,7 +9,7 @@ use merkle_accumulators::{GrowingDepthMerkleTree, MembershipPath, MerkleMountain
 /// The leaf counts, as powers of two, after which the root and the paths are timed.
 const LEAF_COUNT_EXPONENTS: [u32; 5] = [4, 8, 12, 16, 20];
 
-/// The number of leaves, as a power of two, that one append adds to the empty accumulator.
+/// The number of leaves, as a power of two, that one append adds to the accumulator without leaves.
 const APPEND_SIZE_EXPONENT: u32 = 16;
 
 /// The operations of both accumulators, so that one function times both.
@@ -26,7 +26,7 @@ impl Accumulator for MerkleMountainBelt {
 
     fn append(&mut self, leaves: &[B256]) {
         self.append(leaves)
-            .expect("the leaf count stays below the maximum");
+            .expect("the append does not go past the maximum leaf count");
     }
 
     fn root(&self) -> B256 {

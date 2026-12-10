@@ -1,6 +1,6 @@
 //! Append-only lists of leaves with a root that commits to all leaves, and membership paths that prove a leaf:
 //! - `MerkleMountainBelt`, the Merkle Mountain Belt (Cevallos, Hambrock and Stewart, "The Merkle Mountain Belt",
-//!   arXiv 2511.13582), in which the membership path of a recent leaf is short.
+//!   arXiv 2511.13582), in which the newest leaves have short membership paths.
 //! - `GrowingDepthMerkleTree`, a Merkle tree that adds a level each time it is full.
 
 mod belt;

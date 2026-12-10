@@ -27,7 +27,7 @@ impl MerkleMountainBelt {
     /// The root of the belt without leaves.
     pub const EMPTY_ROOT: B256 = B256::ZERO;
 
-    /// The largest leaf count; the leaf count plus one must fit in 64 bits.
+    /// The maximum leaf count; the leaf count plus one must fit in 64 bits.
     pub const MAX_LEAF_COUNT: u64 = u64::MAX - 1;
 }
 
@@ -51,7 +51,8 @@ impl<H: NodeHasher> MerkleMountainBelt<H> {
         Ok(())
     }
 
-    /// Returns the bagging of the range nodes, or `MerkleMountainBelt::EMPTY_ROOT` for the belt without leaves.
+    /// Returns the range nodes hashed from left to right into one node, or `MerkleMountainBelt::EMPTY_ROOT` for the belt
+    /// without leaves.
     pub fn root(&self) -> B256 {
         bag::<H>(self.range_nodes()).unwrap_or(MerkleMountainBelt::EMPTY_ROOT)
     }
@@ -130,7 +131,7 @@ impl<H: NodeHasher> MerkleMountainBelt<H> {
             .collect()
     }
 
-    /// Returns the bagging of the peaks of each range, from the oldest range to the newest.
+    /// Returns the peaks of each range hashed from left to right into one node, from the oldest range to the newest.
     fn range_nodes(&self) -> Vec<B256> {
         self.ranges()
             .into_iter()
@@ -160,7 +161,7 @@ impl<H: NodeHasher> MerkleMountainBelt<H> {
     }
 }
 
-/// Returns the leaf count after an append, or an error if it is larger than `MerkleMountainBelt::MAX_LEAF_COUNT`.
+/// Returns the leaf count after an append, or an error if the append goes past the maximum leaf count.
 fn leaf_count_after(leaf_count: u64, append_size: usize) -> Result<u64, Error> {
     u64::try_from(append_size)
         .ok()
@@ -179,7 +180,7 @@ fn bag<H: NodeHasher>(nodes: impl IntoIterator<Item = B256>) -> Option<B256> {
         .reduce(|left, right| H::hash_nodes(&left, &right))
 }
 
-/// Returns the siblings of the node at `position` in the bagging of `nodes`, from the node up.
+/// Returns the siblings of the node at `position` in `bag(nodes)`, from the node up.
 fn bag_path<H: NodeHasher>(nodes: &[B256], position: usize) -> Vec<Sibling> {
     let left = bag::<H>(nodes[..position].iter().copied()).map(|node| Sibling {
         node,

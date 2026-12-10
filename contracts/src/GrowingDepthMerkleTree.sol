@@ -9,8 +9,7 @@ import {LibBytes} from "solady-0.1.26/src/utils/LibBytes.sol";
 /// @author Heueristik, 2026
 /// @notice An append-only list of leaves with a root that commits to all leaves: a Merkle tree that adds leaves from
 /// left to right and adds a level each time it is full, so that its depth is the bit length of the leaf count.
-/// @dev The tree stores one left sibling for each level instead of its leaves. Derived from
-/// `contracts/src/libs/MerkleTree.sol` of https://github.com/anoma/pa-evm at commit fc649ad.
+/// @dev The tree stores one left sibling for each level instead of its leaves.
 abstract contract GrowingDepthMerkleTree {
     /// @notice The tree state: the leaf count and the left sibling of each level.
     /// @dev The left sibling of a level is valid only if the bit of that level in the leaf count is one.
@@ -80,18 +79,18 @@ abstract contract GrowingDepthMerkleTree {
 
     /// @notice Reverts if a leaf must not be in the tree; an append calls it for each leaf before it adds the leaf.
     /// @param leaf The leaf.
-    /// @dev The default accepts every leaf apart from `_emptyLeaf()`, which an append always rejects.
+    /// @dev The default accepts every leaf; an append rejects `_emptyLeaf()` before it calls the check.
     function _checkLeaf(bytes32 leaf) internal view virtual {
         // NOTE: The statement only marks the parameter as used, since the default check accepts every leaf.
         // slither-disable-next-line redundant-statements
         leaf;
     }
 
-    /// @notice Returns the empty leaf: the leaf at each position after the last leaf, which is also the root of the
-    /// tree without leaves. An append rejects it.
-    /// @dev The default is keccak256 of "merkle-accumulators.empty-leaf". An override must return a valid input of
-    /// `_hashNodes` that has no known preimage and is no default value, such as zero, so that no one can prove it as a
-    /// leaf. It must not change while a tree holds leaves.
+    /// @notice Returns the empty leaf, which fills each position after the last leaf, is the root of the tree without
+    /// leaves, and makes an append revert.
+    /// @dev The default is keccak256 of "merkle-accumulators.empty-leaf"; an override must return a constant valid
+    /// input of `_hashNodes` with no known preimage and no default value, such as zero, so that no one can prove it
+    /// as a leaf.
     /// @return emptyLeaf The empty leaf.
     function _emptyLeaf() internal view virtual returns (bytes32 emptyLeaf) {
         emptyLeaf = keccak256("merkle-accumulators.empty-leaf");
@@ -106,14 +105,13 @@ abstract contract GrowingDepthMerkleTree {
     }
 
     /// @notice Checks a leaf, adds it, and stores the root of the subtree that the leaf completes as the left sibling
-    /// of its level. The caller writes the new leaf count.
+    /// of its level, but leaves the leaf count to the caller.
     /// @param tree The tree.
     /// @param leafIndex The index of the leaf, which is the leaf count before the leaf.
     /// @param leaf The leaf.
     /// @param emptyLeaf The value of `_emptyLeaf()`.
     function _addLeaf(Tree storage tree, uint256 leafIndex, bytes32 leaf, bytes32 emptyLeaf) private {
-        // NOTE: A failed append reverts as a whole, so a check before the loop of `_append` would use less gas only on
-        // failure.
+        // NOTE: Each leaf needs the check, so the revert in the loop adds no gas to an append that succeeds.
         // forge-lint: disable-next-line(require-revert-in-loop)
         if (leaf == emptyLeaf) revert EmptyLeaf(leafIndex);
         _checkLeaf(leaf);

@@ -7,9 +7,9 @@ import {LibBit} from "solady-0.1.26/src/utils/LibBit.sol";
 
 /// @title MerkleMountainBelt
 /// @author Heueristik, 2026
-/// @notice An append-only list of leaves with a root that commits to all leaves, in which the proof of the k-th newest
-/// leaf has at most 2 * log2(k) + 3 hashes (Cevallos, Hambrock and Stewart, "The Merkle Mountain Belt", arXiv
-/// 2511.13582).
+/// @notice An append-only list of leaves with a root that commits to all leaves, in which the membership path of the
+/// k-th newest leaf has at most 2 * log2(k) + 3 nodes (Cevallos, Hambrock and Stewart, "The Merkle Mountain Belt",
+/// arXiv 2511.13582).
 /// @dev The belt stores the peaks, and only those range and belt nodes that an append of `_typicalAppendSize()` leaves
 /// does not change.
 abstract contract MerkleMountainBelt {
@@ -40,12 +40,13 @@ abstract contract MerkleMountainBelt {
     /// @notice The root of the belt without leaves.
     bytes32 internal constant _EMPTY_ROOT = bytes32(0);
 
-    /// @notice The largest leaf count, for which no mountain is higher than 63.
+    /// @notice The largest leaf count, the same as in the Rust crate `merkle-accumulators`, whose belt needs the leaf
+    /// count plus one to fit in 64 bits.
     uint256 internal constant _MAX_LEAF_COUNT = type(uint64).max - 1;
 
     /// @notice Thrown if an append would make the leaf count larger than `_MAX_LEAF_COUNT`.
-    /// @param leafCount The leaf count after the append.
-    error LeafCountTooLarge(uint256 leafCount);
+    /// @param newLeafCount The leaf count that the append would give.
+    error LeafCountTooLarge(uint256 newLeafCount);
 
     /// @notice Appends leaves in their order and returns the new root.
     /// @param belt The belt.
@@ -64,7 +65,7 @@ abstract contract MerkleMountainBelt {
         (bytes32[] memory createdPeaks, uint256 createdSlotBits) = _addLeaves(belt, shape, oldLeafCount, leaves);
 
         uint256 validMountainCount = _sharedMountainCount(oldLeafCount, newLeafCount);
-        // The last append stored the nodes of the mountains that an append of the typical size keeps.
+        // The last append stored the nodes of the mountains that an append of the typical append size keeps.
         if (leaves.length != typicalAppendSize) {
             validMountainCount = FixedPointMathLib.min(
                 validMountainCount, _sharedMountainCount(oldLeafCount, oldLeafCount + typicalAppendSize)
@@ -132,7 +133,7 @@ abstract contract MerkleMountainBelt {
 
     /// @notice Returns the number of leaves in the belt.
     /// @param belt The belt.
-    /// @return leafCount The number of leaves, which is also the number of the newest leaf.
+    /// @return leafCount The number of leaves.
     function _leafCount(Belt storage belt) internal view returns (uint256 leafCount) {
         leafCount = belt._leafCount;
     }
@@ -287,7 +288,8 @@ abstract contract MerkleMountainBelt {
             createdPeaks[leafSlot] = leaves[i];
             createdSlotBits |= 1 << leafSlot;
 
-            // Step n merges the two mountains of height ν2(n + 1), unless n + 1 is a power of two.
+            // Step n merges the two mountains whose height is the number of trailing zero bits of n + 1, unless n + 1
+            // is a power of two.
             uint256 bits = leafNumber + 1;
             if (bits & leafNumber != 0) {
                 uint256 height = LibBit.ffs(bits);
@@ -303,7 +305,8 @@ abstract contract MerkleMountainBelt {
         }
     }
 
-    /// @notice Reads the bagging state after the last valid mountain.
+    /// @notice Reads the state of the hashing of the peaks and range nodes from left to right after the last valid
+    /// mountain.
     /// @param belt The belt.
     /// @param shape The shape of the current leaf count.
     /// @param validMountainCount How many leading mountains have valid stored range and belt nodes, at least 1.

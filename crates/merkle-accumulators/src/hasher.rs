@@ -1,20 +1,19 @@
 use alloy_primitives::{B256, b256, keccak256};
 
-/// Hashes two nodes of a belt or a tree into their parent.
+/// Hashes two nodes of a belt or a tree into their parent, and gives the empty leaf of a growing-depth Merkle tree.
 pub trait NodeHasher {
-    /// The leaf at each position after the last leaf of a growing-depth Merkle tree, which is also the root of the tree
-    /// without leaves; an append rejects it. The default is keccak256 of `merkle-accumulators.empty-leaf`, as in the
-    /// contract. An override must be a valid input of `hash_nodes` with no known preimage and no default value, such
-    /// as zero, so that no one can prove it as a leaf.
+    /// The leaf at each position after the last leaf of a growing-depth Merkle tree, which an append rejects and which is
+    /// the root of the tree without leaves: by default keccak256 of `merkle-accumulators.empty-leaf`, as in the contract,
+    /// and in an override a valid input of `hash_nodes` that has no known preimage and is no default value such as zero,
+    /// so that no one can prove it as a leaf.
     const EMPTY_LEAF: B256 =
         b256!("0x82063550ebca97637206eb90ad91df25186e296ae36b21fa6c8cd4bbaff92178");
 
     fn hash_nodes(left: &B256, right: &B256) -> B256;
 }
 
-/// The keccak256 hash of the 64 bytes of both nodes, with no tag, as in the code of the paper and in BEEFY.
-///
-/// A leaf must not be the keccak256 hash of 64 bytes, or a path can prove an inner node as a leaf.
+/// Hashes the 64 bytes of both nodes with keccak256, as the code of the paper does; a leaf must not be the keccak256
+/// hash of 64 bytes, or a path can prove an inner node as a leaf.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Keccak256Hasher;
 

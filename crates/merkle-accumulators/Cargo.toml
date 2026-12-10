@@ -1,6 +1,6 @@
 [package]
 name = "merkle-accumulators"
-description = "Append-only Merkle accumulators: the Merkle Mountain Belt, in which recent leaves have short membership paths, and a growing-depth Merkle tree"
+description = "Append-only Merkle accumulators: the Merkle Mountain Belt, in which the newest leaves have short membership paths, and a growing-depth Merkle tree"
 version = { workspace = true }
 authors = { workspace = true }
 edition = { workspace = true }

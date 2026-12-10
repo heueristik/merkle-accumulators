@@ -23,7 +23,7 @@ impl<H: NodeHasher> Default for GrowingDepthMerkleTree<H> {
 }
 
 impl<H: NodeHasher> GrowingDepthMerkleTree<H> {
-    /// Appends the leaves in their order; on an error the tree does not change. No leaf may be `H::EMPTY_LEAF`.
+    /// Appends the leaves in their order, none of which may be `H::EMPTY_LEAF`; on an error the tree does not change.
     pub fn append(&mut self, leaves: &[B256]) -> Result<(), Error> {
         if let Some(position) = leaves.iter().position(|leaf| *leaf == H::EMPTY_LEAF) {
             return Err(Error::EmptyLeaf {
