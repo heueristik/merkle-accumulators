@@ -14,6 +14,7 @@ repository = "https://github.com/heueristik/merkle-accumulators"
 alloy-primitives = "1.7.3"
 alloy-sol-types = "1.7.3"
 anyhow = "1.0.104"
+criterion = "0.8.2"
 merkle-accumulators = { path = "crates/merkle-accumulators" }
 proptest = { version = "1.12.0", default-features = false, features = ["std"] }
 rstest = "0.28.0"

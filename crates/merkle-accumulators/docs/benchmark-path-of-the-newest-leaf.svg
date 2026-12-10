@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 720 346" width="720" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+<style>
+.bg{fill:#ffffff}.text{fill:#1f2328}.muted{fill:#59636e}.grid{stroke:#d1d9e0}
+.belt{stroke:#0969da}.growing{stroke:#bc4c00}
+.dot-belt{fill:#0969da}.dot-growing{fill:#bc4c00}.dot-belt,.dot-growing{stroke:#ffffff}
+.value{font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117}.text{fill:#e6edf3}.muted{fill:#9198a1}.grid{stroke:#3d444d}
+.belt{stroke:#4493f8}.growing{stroke:#db6d28}
+.dot-belt{fill:#4493f8}.dot-growing{fill:#db6d28}.dot-belt,.dot-growing{stroke:#0d1117}}
+</style>
+<rect class="bg" y="46" width="720" height="346" rx="8"/>
+<line class="belt" x1="16" y1="68" x2="36" y2="68" stroke-width="2"/>
+<text class="muted" x="42" y="72" font-size="12">Merkle Mountain Belt</text>
+<line class="growing" x1="200" y1="68" x2="220" y2="68" stroke-width="2"/>
+<text class="muted" x="226" y="72" font-size="12">Growing-depth Merkle tree</text>
+<line class="grid" x1="72" y1="336" x2="480" y2="336" stroke-width="1"/>
+<text class="muted value" x="64" y="340" font-size="12" text-anchor="end">0</text>
+<line class="grid" x1="72" y1="256" x2="480" y2="256" stroke-width="1"/>
+<text class="muted value" x="64" y="260" font-size="12" text-anchor="end">2 µs</text>
+<line class="grid" x1="72" y1="176" x2="480" y2="176" stroke-width="1"/>
+<text class="muted value" x="64" y="180" font-size="12" text-anchor="end">4 µs</text>
+<line class="grid" x1="72" y1="96" x2="480" y2="96" stroke-width="1"/>
+<text class="muted value" x="64" y="100" font-size="12" text-anchor="end">6 µs</text>
+<text class="muted" x="72" y="356" font-size="12" text-anchor="middle">2⁴</text>
+<text class="muted" x="174" y="356" font-size="12" text-anchor="middle">2⁸</text>
+<text class="muted" x="276" y="356" font-size="12" text-anchor="middle">2¹²</text>
+<text class="muted" x="378" y="356" font-size="12" text-anchor="middle">2¹⁶</text>
+<text class="muted" x="480" y="356" font-size="12" text-anchor="middle">2²⁰</text>
+<text class="muted" x="276" y="378" font-size="12" text-anchor="middle">Leaves in the accumulator</text>
+<polyline class="belt" fill="none" stroke-width="2" stroke-linejoin="round" points="72,305 174,264 276,222 378,178 480,135"/>
+<circle class="dot-belt" cx="72" cy="305" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="174" cy="264" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="276" cy="222" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="378" cy="178" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="480" cy="135" r="4" stroke-width="2"/>
+<polyline class="growing" fill="none" stroke-width="2" stroke-linejoin="round" points="72,314 174,292 276,270 378,249 480,226"/>
+<circle class="dot-growing" cx="72" cy="314" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="174" cy="292" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="276" cy="270" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="378" cy="249" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="480" cy="226" r="4" stroke-width="2"/>
+<text class="text value" x="490" y="139" font-size="12">Merkle Mountain Belt 5.0 µs</text>
+<text class="text value" x="490" y="230" font-size="12">Growing-depth Merkle tree 2.7 µs</text>
+</svg>

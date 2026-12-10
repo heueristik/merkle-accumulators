@@ -14,5 +14,10 @@ alloy-primitives = { workspace = true }
 thiserror = { workspace = true }
 
 [dev-dependencies]
+criterion = { workspace = true }
 proptest = { workspace = true }
 rstest = { workspace = true }
+
+[[bench]]
+name = "timing"
+harness = false

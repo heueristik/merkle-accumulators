@@ -33,3 +33,33 @@ Both types keep all leaves, so that they can give the membership path of each le
 ## Membership paths
 
 The Solidity contracts do not store the leaves. To get the membership path of a leaf, append all leaves in the order of the contract, for example from its events, and call `path(index)`. If the contract keeps the default node hash and empty leaf, the path from the default `Keccak256Hasher` verifies against the root of the contract; for other hooks, implement `NodeHasher` with the same node hash and empty leaf.
+
+## Benchmark
+
+`just crates-benchmark` times the operations with keccak256 nodes, writes the values to `target/criterion/` and draws the charts in `docs/`. These times are from an Apple M5 Pro.
+
+An append of 2<sup>16</sup> leaves to the empty accumulator takes 135 ns per leaf for the belt and 136 ns per leaf for the tree.
+
+### Time after 2<sup>20</sup> leaves
+
+| Operation               | Merkle Mountain Belt | Growing-depth Merkle tree |
+| :---------------------- | -------------------: | ------------------------: |
+| Root                    | 2.5 µs               | 2.8 µs                    |
+| Path of the newest leaf | 5.0 µs               | 2.7 µs                    |
+| Path of the oldest leaf | 2.7 µs               | 2.7 µs                    |
+
+### Time against the leaf count
+
+**Root**:
+
+![Time of the root against the leaf count](docs/benchmark-root.svg)
+
+**Path of the newest leaf**:
+
+![Time of the path of the newest leaf against the leaf count](docs/benchmark-path-of-the-newest-leaf.svg)
+
+**Path of the oldest leaf**:
+
+![Time of the path of the oldest leaf against the leaf count](docs/benchmark-path-of-the-oldest-leaf.svg)
+
+Both accumulators keep every node of their mountains or full subtrees, which takes about twice the memory of their leaves, so a path reads these siblings. For a path, the belt also bags the peaks and the range nodes to the left of the leaf, so the path of the newest leaf takes the longest.
