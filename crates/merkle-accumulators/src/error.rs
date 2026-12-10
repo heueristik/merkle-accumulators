@@ -10,14 +10,27 @@ pub enum Error {
         "an append of {append_size} leaves to {leaf_count} leaves goes past the maximum leaf count {maximum}",
         maximum = MerkleMountainBelt::MAX_LEAF_COUNT
     )]
-    LeafCountTooLarge { leaf_count: u64, append_size: usize },
+    LeafCountTooLarge {
+        /// The leaf count before the append.
+        leaf_count: u64,
+        /// The number of leaves of the append.
+        append_size: usize,
+    },
 
     /// An append to a growing-depth Merkle tree adds the empty leaf, which could give the same root as the tree without
     /// that leaf.
     #[error("the leaf at index {index} is the empty leaf")]
-    EmptyLeaf { index: u64 },
+    EmptyLeaf {
+        /// The index that the empty leaf would have in the tree.
+        index: u64,
+    },
 
     /// No leaf has the index.
     #[error("the index {index} is not below the leaf count {leaf_count}")]
-    IndexOutOfRange { index: u64, leaf_count: u64 },
+    IndexOutOfRange {
+        /// The index of the leaf.
+        index: u64,
+        /// The leaf count of the belt or the tree.
+        leaf_count: u64,
+    },
 }

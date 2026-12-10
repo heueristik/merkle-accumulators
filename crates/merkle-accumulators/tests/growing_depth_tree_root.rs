@@ -1,3 +1,5 @@
+//! Checks the root, the depth and the append of the growing-depth Merkle tree.
+
 mod common;
 
 use alloy_primitives::B256;

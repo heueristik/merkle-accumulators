@@ -1,3 +1,5 @@
+//! Checks the membership paths of the belt.
+
 mod common;
 
 use merkle_accumulators::Error;

@@ -1,5 +1,5 @@
 //! Compares the root after the leaves of the code of the paper with the roots that the authors publish in
-//! `src/cached-keccak-roots.edn` of https://github.com/w3f/merkle-mountain-belt-clj at commit 2290ed7.
+//! `src/cached-keccak-roots.edn` of <https://github.com/w3f/merkle-mountain-belt-clj> at commit 2290ed7.
 
 mod common;
 

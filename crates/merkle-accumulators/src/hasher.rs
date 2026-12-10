@@ -9,6 +9,7 @@ pub trait NodeHasher {
     const EMPTY_LEAF: B256 =
         b256!("0x82063550ebca97637206eb90ad91df25186e296ae36b21fa6c8cd4bbaff92178");
 
+    /// Returns the parent of the left and the right node.
     fn hash_nodes(left: &B256, right: &B256) -> B256;
 }
 

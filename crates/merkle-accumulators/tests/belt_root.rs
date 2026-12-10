@@ -1,3 +1,5 @@
+//! Checks the root and the append of the belt.
+
 mod common;
 
 use alloy_primitives::{B256, keccak256};

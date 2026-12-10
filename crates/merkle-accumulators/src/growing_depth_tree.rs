@@ -23,7 +23,8 @@ impl<H: NodeHasher> Default for GrowingDepthMerkleTree<H> {
 }
 
 impl<H: NodeHasher> GrowingDepthMerkleTree<H> {
-    /// Appends the leaves in their order, none of which may be `H::EMPTY_LEAF`; on an error the tree does not change.
+    /// Appends the leaves in their order, or returns `Error::EmptyLeaf` for the first leaf that is `H::EMPTY_LEAF` and
+    /// does not change the tree.
     pub fn append(&mut self, leaves: &[B256]) -> Result<(), Error> {
         if let Some(position) = leaves.iter().position(|leaf| *leaf == H::EMPTY_LEAF) {
             return Err(Error::EmptyLeaf {
@@ -37,11 +38,13 @@ impl<H: NodeHasher> GrowingDepthMerkleTree<H> {
     }
 
     /// Returns the root of the perfect binary tree of `depth()` levels over the leaves and the empty leaves after them.
+    #[must_use]
     pub fn root(&self) -> B256 {
         self.node(self.depth(), 0)
     }
 
-    /// Returns the membership path of the leaf at `index`, counted from 0 at the oldest leaf.
+    /// Returns the membership path of the leaf at `index`, counted from 0 at the oldest leaf, or
+    /// `Error::IndexOutOfRange`.
     pub fn path(&self, index: u64) -> Result<MembershipPath<H>, Error> {
         if index >= self.leaf_count() {
             return Err(Error::IndexOutOfRange {
@@ -61,11 +64,14 @@ impl<H: NodeHasher> GrowingDepthMerkleTree<H> {
         Ok(MembershipPath::new(siblings))
     }
 
+    /// Returns the number of leaves.
+    #[must_use]
     pub fn leaf_count(&self) -> u64 {
         self.levels.first().map_or(0, Vec::len) as u64
     }
 
     /// Returns the number of levels below the root: the bit length of the leaf count.
+    #[must_use]
     pub fn depth(&self) -> u32 {
         u64::BITS - self.leaf_count().leading_zeros()
     }
@@ -93,7 +99,8 @@ impl<H: NodeHasher> GrowingDepthMerkleTree<H> {
         let stored = self
             .levels
             .get(level as usize)
-            .and_then(|nodes| nodes.get(position as usize));
+            .zip(usize::try_from(position).ok())
+            .and_then(|(nodes, position)| nodes.get(position));
         if let Some(node) = stored {
             return *node;
         }

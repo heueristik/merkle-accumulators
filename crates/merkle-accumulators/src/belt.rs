@@ -42,7 +42,7 @@ impl<H: NodeHasher> Default for MerkleMountainBelt<H> {
 }
 
 impl<H: NodeHasher> MerkleMountainBelt<H> {
-    /// Appends the leaves in their order; on an error the belt does not change.
+    /// Appends the leaves in their order, or returns `Error::LeafCountTooLarge` and does not change the belt.
     pub fn append(&mut self, leaves: &[B256]) -> Result<(), Error> {
         leaf_count_after(self.leaf_count(), leaves.len())?;
         for &leaf in leaves {
@@ -53,11 +53,13 @@ impl<H: NodeHasher> MerkleMountainBelt<H> {
 
     /// Returns the range nodes hashed from left to right into one node, or `MerkleMountainBelt::EMPTY_ROOT` for the belt
     /// without leaves.
+    #[must_use]
     pub fn root(&self) -> B256 {
         bag::<H>(self.range_nodes()).unwrap_or(MerkleMountainBelt::EMPTY_ROOT)
     }
 
-    /// Returns the membership path of the leaf at `index`, counted from 0 at the oldest leaf.
+    /// Returns the membership path of the leaf at `index`, counted from 0 at the oldest leaf, or
+    /// `Error::IndexOutOfRange`.
     pub fn path(&self, index: u64) -> Result<MembershipPath<H>, Error> {
         let out_of_range = Error::IndexOutOfRange {
             index,
@@ -82,6 +84,8 @@ impl<H: NodeHasher> MerkleMountainBelt<H> {
         Err(out_of_range)
     }
 
+    /// Returns the number of leaves.
+    #[must_use]
     pub fn leaf_count(&self) -> u64 {
         self.levels.first().map_or(0, |leaves| leaves.len() as u64)
     }

@@ -1,3 +1,5 @@
+//! Checks the membership paths of the growing-depth Merkle tree.
+
 mod common;
 
 use merkle_accumulators::Error;
