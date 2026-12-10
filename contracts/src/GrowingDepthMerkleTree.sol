@@ -75,12 +75,12 @@ abstract contract GrowingDepthMerkleTree {
     /// @notice Hashes two nodes into their parent.
     /// @param left The left node.
     /// @param right The right node.
+    /// @return parent The parent node.
     /// @dev The default is keccak256 of the 64 bytes of both nodes, so no leaf may be the keccak256 hash of 64 bytes.
     ///
     /// IMPORTANT: An override must be collision resistant and must not change while a tree holds leaves; if it
     /// reduces its inputs modulo a prime, as a field hash does, `_checkLeaf` must reject each leaf that is not below
     /// the prime and `_emptyLeaf` must return a value below it, or two lists of leaves can have the same root.
-    /// @return parent The parent node.
     function _hashNodes(bytes32 left, bytes32 right) internal view virtual returns (bytes32 parent) {
         parent = EfficientHashLib.hash(left, right);
     }
@@ -96,20 +96,20 @@ abstract contract GrowingDepthMerkleTree {
 
     /// @notice Returns the empty leaf, which fills each position after the last leaf, is the root of the tree without
     /// leaves, and makes an append revert.
+    /// @return emptyLeaf The empty leaf.
     /// @dev The default is keccak256 of "merkle-accumulators.empty-leaf"; an override must return a constant valid
     /// input of `_hashNodes` that no application uses as a leaf, so no default value such as zero.
     ///
     /// IMPORTANT: A membership path proves the empty leaf at each position after the last leaf, so a verifier
     /// must reject the empty leaf, whose default has a known keccak256 preimage.
-    /// @return emptyLeaf The empty leaf.
     function _emptyLeaf() internal view virtual returns (bytes32 emptyLeaf) {
         emptyLeaf = keccak256("merkle-accumulators.empty-leaf");
     }
 
     /// @notice Returns a table of precomputed empty subtree roots, 32 bytes for each level from level 0 up.
+    /// @return table The empty subtree roots by level, none by default; the root hashes those above the table.
     /// @dev Entry 0 must be `_emptyLeaf()` and each entry above it the node hash of two copies of the entry below; a
     /// table in the code of the contract uses less gas for an expensive node hash, such as Poseidon2.
-    /// @return table The empty subtree roots by level, none by default; the root hashes those above the table.
     function _emptySubtreeRootTable() internal view virtual returns (bytes memory table) {
         table = "";
     }

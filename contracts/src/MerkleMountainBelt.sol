@@ -147,12 +147,12 @@ abstract contract MerkleMountainBelt {
     /// @notice Hashes two nodes into their parent.
     /// @param left The left node.
     /// @param right The right node.
+    /// @return parent The parent node.
     /// @dev The default is keccak256 of the 64 bytes of both nodes, so no leaf may be the keccak256 hash of 64 bytes.
     ///
     /// IMPORTANT: An override must be collision resistant and must not change while a belt holds leaves; if it
     /// reduces its inputs modulo a prime, as a field hash does, `_checkLeaf` must reject each leaf that is not below
     /// the prime, or two lists of leaves can have the same root.
-    /// @return parent The parent node.
     function _hashNodes(bytes32 left, bytes32 right) internal view virtual returns (bytes32 parent) {
         parent = EfficientHashLib.hash(left, right);
     }
@@ -167,8 +167,8 @@ abstract contract MerkleMountainBelt {
     }
 
     /// @notice Returns the append size for which the belt stores the range and belt nodes.
-    /// @dev Any size gives the same root; the size must be at least 1 and must not change while a belt holds leaves.
     /// @return size The number of leaves of a typical append.
+    /// @dev Any size gives the same root; the size must be at least 1 and must not change while a belt holds leaves.
     function _typicalAppendSize() internal view virtual returns (uint256 size) {
         size = 1;
     }
@@ -322,11 +322,11 @@ abstract contract MerkleMountainBelt {
     /// @param validMountainCount How many leading mountains have valid stored range and belt nodes, at least 1.
     /// @param createdPeaks The peaks that the append created, by slot.
     /// @param createdSlotBits A bit for each slot in `createdPeaks` that holds a peak.
-    /// @dev The oldest mountain starts a range, so its range node is its peak, and a valid mountain count of 1 is
-    /// always valid.
     /// @return beltNode The belt node of the ranges before the range of the last valid mountain.
     /// @return hasBeltNode Whether a range comes before the range of the last valid mountain.
     /// @return rangeNode The range node of the last valid mountain.
+    /// @dev The oldest mountain starts a range, so its range node is its peak, and a valid mountain count of 1 is
+    /// always valid.
     function _resumeBagging(
         Belt storage belt,
         Shape memory shape,
