@@ -4,6 +4,7 @@ use crate::MerkleMountainBelt;
 
 /// The errors of a belt and of a growing-depth Merkle tree.
 #[derive(Clone, Copy, Debug, Error, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Error {
     /// An append to a belt goes past the maximum leaf count `MerkleMountainBelt::MAX_LEAF_COUNT`.
     #[error(
