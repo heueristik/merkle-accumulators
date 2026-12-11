@@ -32,7 +32,7 @@ The [benchmark](contracts/README.md#benchmark) of the contracts has the charts f
 ## Which accumulator to use
 
 - Use the Merkle Mountain Belt when a contract needs the root after each append and the node hash is expensive, such as Poseidon2.
-- Use the Merkle Mountain Belt when clients often prove recent leaves. After 2<sup>20</sup> leaves, the membership path of the newest leaf has at most 3 nodes in the belt, 21 nodes in the growing-depth tree and 32 nodes in the OZ `MerkleTree` of depth 32.
+- Use the Merkle Mountain Belt when clients often prove recent leaves. The membership path of the newest leaf has at most 3 nodes at every leaf count, while a path in a Merkle tree holds one node for each level.
 - Use the growing-depth Merkle tree when a contract reads the root only sometimes. Its append without the root uses the least gas, and `_root` computes the root when the contract needs it.
 - With keccak256 and the root after each append, the belt and the growing-depth tree use about the same gas.
 
