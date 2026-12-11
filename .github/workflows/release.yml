@@ -1,0 +1,97 @@
+name: Release
+
+# The tag is the one source of the version, which `just` checks against Cargo.toml before it publishes.
+on:
+  push:
+    tags: ["v*"]
+
+# Each job states the permissions that it needs.
+permissions: {}
+
+# A release runs to its end, so that a new tag does not cancel a publish that is under way.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  contracts-tests:
+    name: Contracts
+    uses: ./.github/workflows/contracts.yml
+    permissions:
+      contents: read
+
+  crates-tests:
+    name: Crates
+    uses: ./.github/workflows/crates.yml
+    permissions:
+      contents: read
+
+  crate:
+    name: Publish the crate
+    needs: [contracts-tests, crates-tests]
+    runs-on: macos-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write # Mints the short-lived crates.io token of the trusted publisher.
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install just
+        uses: taiki-e/install-action@v2
+        with:
+          tool: just
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Show Rust version
+        run: rustc --version
+
+      - name: Mint a crates.io token
+        id: auth
+        uses: rust-lang/crates-io-auth-action@v1
+
+      - name: Publish the crate
+        run: just crates-publish "${GITHUB_REF_NAME#v}"
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+  contracts:
+    name: Publish the contracts
+    needs: [contracts-tests, crates-tests]
+    runs-on: macos-latest
+    environment: release
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install just
+        uses: taiki-e/install-action@v2
+        with:
+          tool: just
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Show Soldeer version
+        run: forge soldeer version
+        working-directory: contracts
+
+      # `just contracts-publish` reads the declared version with `cargo metadata`.
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Publish the contracts
+        run: just contracts-publish "${GITHUB_REF_NAME#v}"
+        env:
+          SOLDEER_API_TOKEN: ${{ secrets.SOLDEER_API_TOKEN }}

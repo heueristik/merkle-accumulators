@@ -118,3 +118,24 @@ crates-fmt-check:
 test-differential *args:
     cargo build --release -p merkle-accumulators-ffi
     cd contracts && FOUNDRY_PROFILE=differential forge test {{ args }}
+
+# --- Publishing ---
+
+# Publish the crate to crates.io, which needs CARGO_REGISTRY_TOKEN
+crates-publish version *args: (assert-version version)
+    cargo publish --locked --package merkle-accumulators {{ args }}
+
+# Publish the contracts to soldeer.xyz, which needs SOLDEER_API_TOKEN and the project merkle-accumulators on soldeer.xyz
+contracts-publish version *args: (assert-version version)
+    cd contracts && forge soldeer push merkle-accumulators~{{ version }} {{ args }}
+
+# Fail unless the version is the one that Cargo.toml declares, which both packages carry
+[private]
+assert-version version:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    declared=$(cargo metadata --format-version 1 --no-deps | jq -r '.packages[] | select(.name == "merkle-accumulators") | .version')
+    if [[ "{{ version }}" != "$declared" ]]; then
+        echo "the version {{ version }} is not the version $declared of Cargo.toml" >&2
+        exit 1
+    fi

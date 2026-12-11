@@ -10,4 +10,6 @@ target/
 
 # Files
 *.env
+# A dry run of `just contracts-publish` writes the package to contracts/contracts.zip.
+*.zip
 .DS_Store
