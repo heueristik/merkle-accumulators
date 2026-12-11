@@ -9,8 +9,9 @@ on:
 permissions: {}
 
 # A release runs to its end, so that a new tag does not cancel a publish that is under way.
+# The group names this file, so that it never matches the group of a workflow that this one calls.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
