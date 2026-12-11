@@ -70,3 +70,15 @@ gas_limit = "max"        # The prefill of 2^20 leaves uses more gas than the def
 match_contract = "Differential"
 no_match_contract = "^$" # Matches no contract, so that the filter of the default profile does not apply.
 ffi = true
+
+# `forge coverage` compiles with the optimizer and `via_ir` off, so that it can map the bytecode to the source. The
+# vendored Poseidon2 needs `via_ir`, which this profile gives it.
+[[profile.default.additional_compiler_profiles]]
+name = "via-ir"
+via_ir = true
+optimizer = true
+optimizer_runs = 200
+
+[[profile.default.compilation_restrictions]]
+paths = "vendor/privacy-boost-protocol-62a8140/Poseidon2T4.sol"
+via_ir = true

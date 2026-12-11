@@ -35,7 +35,7 @@ contracts-check: contracts-fmt-check contracts-lint contracts-static-analysis co
 
 # Show the test coverage of contracts/src
 contracts-coverage:
-    cd contracts && forge coverage --ir-minimum --report summary --no-match-coverage '^(test|vendor)/'
+    cd contracts && forge coverage --report summary --no-match-coverage '^(test|vendor)/'
 
 # Run the gas benchmark, which writes its values to contracts/snapshots/AppendGasBenchmark.json, and draw its charts in contracts/docs/
 contracts-benchmark:
