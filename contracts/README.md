@@ -7,10 +7,6 @@ Two append-only Merkle accumulators as abstract Solidity contracts. Each has one
 - `MerkleMountainBelt`: the Merkle Mountain Belt of Cevallos, Hambrock and Stewart ([arXiv 2511.13582](https://arxiv.org/abs/2511.13582)), in which the membership path of the $k$-th newest leaf has at most $2 \log_2 k + 3$ nodes.
 - `GrowingDepthMerkleTree`: a binary Merkle tree that adds a level each time it is full, in which a membership path holds one sibling for each level.
 
-In the belt, the leaves are in mountains: perfect binary trees whose roots are their peaks. A range is a group of neighboring mountains, and its range node hashes their peaks from left to right. The root hashes the range nodes from left to right, and the belt node of a range is the result of that hash up to the range before it. The heights of the mountains do not grow toward the newest leaves, so the newest leaves have the shortest membership paths.
-
-In the tree, the empty leaf fills each position after the last leaf, and an empty subtree root is the root of a subtree of only empty leaves. The tree stores a left sibling on each level whose bit in the leaf count is one.
-
 The [merkle-accumulators](https://github.com/heueristik/merkle-accumulators) repository explains both accumulators, and has a Rust crate with the same roots that gives the membership paths.
 
 ## Getting started
@@ -67,6 +63,16 @@ The belt without leaves has the root zero. The root of a belt with one leaf is t
 
 > [!WARNING]
 > With the default `_hashNodes`, no leaf may be the keccak256 hash of 64 bytes. Such a leaf allows a second preimage attack: it reads as an inner node, so a membership path proves each half of those bytes as a leaf that no one appended, and two belts with different leaves can have the same root. The contracts cannot check this rule. Compute each leaf as the hash of data that is not 64 bytes long, or with a hash function other than keccak256. The examples above append the values of their caller unchanged, so they are safe only with a trusted caller.
+
+## How it works
+
+### Merkle Mountain Belt
+
+The leaves are in mountains: perfect binary trees whose roots are their peaks. A range is a group of neighboring mountains, and its range node hashes their peaks from left to right. The root hashes the range nodes from left to right, and the belt node of a range is the result of that hash up to the range before it. The heights of the mountains do not grow toward the newest leaves, so the newest leaves have the shortest membership paths.
+
+### Growing-depth Merkle tree
+
+The empty leaf fills each position after the last leaf, and an empty subtree root is the root of a subtree of only empty leaves. The tree stores a left sibling on each level whose bit in the leaf count is one.
 
 ## Hooks
 

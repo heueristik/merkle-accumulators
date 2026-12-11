@@ -7,10 +7,6 @@ Two append-only Merkle accumulators as Rust types. Each has one root that commit
 - `MerkleMountainBelt`: the Merkle Mountain Belt of Cevallos, Hambrock and Stewart ([arXiv 2511.13582](https://arxiv.org/abs/2511.13582)), in which the membership path of the $k$-th newest leaf has at most $2 \log_2 k + 3$ nodes.
 - `GrowingDepthMerkleTree`: a binary Merkle tree that adds a level each time it is full, in which a membership path holds one sibling for each level.
 
-In the belt, the leaves are in mountains: perfect binary trees whose roots are their peaks. A range is a group of neighboring mountains, and its range node hashes their peaks from left to right. The root hashes the range nodes from left to right, and the belt node of a range is the result of that hash up to the range before it. The heights of the mountains do not grow toward the newest leaves, so the newest leaves have the shortest membership paths.
-
-In the tree, the empty leaf fills each position after the last leaf, and an empty subtree root is the root of a subtree of only empty leaves.
-
 The [merkle-accumulators](https://github.com/heueristik/merkle-accumulators) repository explains both accumulators, and has Solidity contracts that give the same roots with the default hasher.
 
 ## Getting started
@@ -40,6 +36,16 @@ fn main() -> Result<(), Error> {
     Ok(())
 }
 ```
+
+## How it works
+
+### Merkle Mountain Belt
+
+The leaves are in mountains: perfect binary trees whose roots are their peaks. A range is a group of neighboring mountains, and its range node hashes their peaks from left to right. The root hashes the range nodes from left to right, and the belt node of a range is the result of that hash up to the range before it. The heights of the mountains do not grow toward the newest leaves, so the newest leaves have the shortest membership paths.
+
+### Growing-depth Merkle tree
+
+The empty leaf fills each position after the last leaf, and an empty subtree root is the root of a subtree of only empty leaves.
 
 ## Hashers
 
