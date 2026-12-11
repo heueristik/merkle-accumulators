@@ -15,15 +15,17 @@ Append-only Merkle accumulators for Solidity and Rust, each with one root that c
 
 Gas of an append of 1 leaf after 2<sup>20</sup> leaves, with the root after it: the mean of 1,024 appends, each with cold storage, from `contracts/snapshots/AppendGasBenchmark.json`. With Poseidon2, the growing-depth tree reads its empty subtree roots from a table in its code.
 
-| Accumulator               |                   keccak256 |                Poseidon2 |
-| :------------------------ | --------------------------: | -----------------------: |
-| Merkle Mountain Belt      |                      31,497 |              **174,480** |
-| Growing-depth Merkle tree | **29,221**[^tree-keccak256] | 783,747[^tree-poseidon2] |
-| OZ `MerkleTree`, depth 32 |                     212,816 |                1,350,614 |
+| Accumulator                                 |                   keccak256 |                Poseidon2 |
+| :------------------------------------------ | --------------------------: | -----------------------: |
+| Merkle Mountain Belt                        |                      31,497 |              **174,480** |
+| Growing-depth Merkle tree                   | **29,221**[^tree-keccak256] | 783,747[^tree-poseidon2] |
+| [OZ `MerkleTree`][oz-merkle-tree], depth 32 |                     212,816 |                1,350,614 |
 
 [^tree-keccak256]: 12,780 gas for `_append` and 16,441 gas for `_root`.
 
 [^tree-poseidon2]: 48,782 gas for `_append` and 734,965 gas for `_root`.
+
+[oz-merkle-tree]: https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.7.0/contracts/utils/structs/MerkleTree.sol
 
 ![Gas of an append of 1 leaf with Poseidon2 against the leaf count](contracts/docs/benchmark-poseidon2-leaf-count.svg)
 
