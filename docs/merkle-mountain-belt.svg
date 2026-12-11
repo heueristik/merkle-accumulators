@@ -101,7 +101,7 @@
 <circle class="n-belt" cx="415.5" cy="168.2" r="7"/>
 <circle class="n-belt" cx="542.8" cy="122.6" r="7"/>
 <circle class="root" cx="542.8" cy="122.6" r="12"/>
-<text class="text" x="560.8" y="126.6" font-weight="600">root</text>
+<text class="text" x="542.8" y="104.6" text-anchor="middle" font-weight="600">root</text>
 <circle class="n-leaf" cx="41" cy="106.60000000000002" r="6"/>
 <text class="text" x="53" y="110.60000000000002">leaf or mountain node</text>
 <circle class="n-peak" cx="41" cy="126.60000000000002" r="6"/>

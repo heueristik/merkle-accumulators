@@ -141,7 +141,7 @@
 <circle class="n-path" cx="518.0" cy="146.0" r="7"/>
 <circle class="n-path" cx="358.0" cy="100.0" r="7"/>
 <circle class="root" cx="358.0" cy="100.0" r="12"/>
-<text class="text" x="376.0" y="104.0" font-weight="600">root</text>
+<text class="text" x="358.0" y="82.0" text-anchor="middle" font-weight="600">root</text>
 <circle class="n-leaf" cx="41" cy="28" r="6"/>
 <text class="text" x="53" y="32">leaf or inner node</text>
 <circle class="n-stored" cx="341" cy="28" r="6"/>
