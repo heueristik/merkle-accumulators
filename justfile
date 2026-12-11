@@ -74,6 +74,22 @@ crates-build *args:
 crates-test *args:
     cargo test --release {{ args }}
 
+# Show the test coverage of the crates, which needs `rustup component add llvm-tools-preview`
+crates-coverage:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export CARGO_TARGET_DIR=target/coverage
+    export RUSTFLAGS="-C instrument-coverage"
+    export LLVM_PROFILE_FILE="$PWD/$CARGO_TARGET_DIR/%p-%m.profraw"
+    mkdir -p "${CARGO_TARGET_DIR:?}"
+    rm -f "${CARGO_TARGET_DIR:?}"/*.profraw
+    llvm=$(dirname "$(find "$(rustc --print sysroot)" -name llvm-profdata -type f | head -1)")
+    cargo test --release -p merkle-accumulators --lib --tests --no-run --message-format=json > "$CARGO_TARGET_DIR/build.json"
+    cargo test --release -p merkle-accumulators --lib --tests
+    "$llvm/llvm-profdata" merge -sparse "$CARGO_TARGET_DIR"/*.profraw -o "$CARGO_TARGET_DIR/coverage.profdata"
+    objects=$(jq -r 'select(.profile.test == true) | .executable | select(. != null)' "$CARGO_TARGET_DIR/build.json" | sort -u | sed 's/^/--object /' | tr '\n' ' ')
+    "$llvm/llvm-cov" report --instr-profile="$CARGO_TARGET_DIR/coverage.profdata" $objects --ignore-filename-regex='(/\.cargo/|/rustc/|/tests/|/benches/)'
+
 # Run every crate check that CI runs
 crates-check: crates-fmt-check crates-lint crates-build crates-test
 
