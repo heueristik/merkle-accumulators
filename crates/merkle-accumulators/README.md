@@ -14,7 +14,7 @@ The [merkle-accumulators](https://github.com/heueristik/merkle-accumulators) rep
 ```toml
 [dependencies]
 alloy-primitives = "1.7.3"
-merkle-accumulators = { git = "https://github.com/heueristik/merkle-accumulators.git", tag = "v0.1.0" }
+merkle-accumulators = "0.1.0"
 ```
 
 ```rust

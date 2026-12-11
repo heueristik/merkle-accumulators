@@ -5,7 +5,7 @@ import {Test} from "forge-std-1.17.0/src/Test.sol";
 import {LibString} from "solady-0.1.26/src/utils/LibString.sol";
 
 import {GrowingDepthMerkleTree} from "../src/GrowingDepthMerkleTree.sol";
-import {EmptySubtreeRootTable} from "./utils/EmptySubtreeRootTable.sol";
+import {EmptySubtreeRootTable} from "../src/libs/EmptySubtreeRootTable.sol";
 import {ReferenceGrowingDepthMerkleTree} from "./utils/ReferenceGrowingDepthMerkleTree.sol";
 
 /// @dev Runs with the default hooks; the test below runs the same tests with a table of empty subtree roots.

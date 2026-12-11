@@ -1,0 +1,13 @@
+# The published package holds what a consumer of the accumulators uses: the sources, the license, and the README with
+# its charts. The files below serve this repository alone.
+.soldeerignore
+.solhint.json
+.solhint.other.json
+bun.lock
+foundry.toml
+package.json
+slither.config.json
+snapshots/
+soldeer.lock
+test/
+vendor/
