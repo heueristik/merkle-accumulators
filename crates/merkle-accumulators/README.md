@@ -62,15 +62,15 @@ The Solidity contracts do not store the leaves. To get the membership path of a 
 
 `just crates-benchmark` times the operations with keccak256 node hashes, writes the values to `target/criterion/` and draws the charts in `docs/`. These times are from an Apple M5 Pro.
 
-An append of 2<sup>16</sup> leaves to an accumulator without leaves takes 140 ns per leaf for the belt and 152 ns per leaf for the tree.
+An append of 2<sup>16</sup> leaves to an accumulator without leaves takes 134 ns per leaf for the belt and 145 ns per leaf for the tree.
 
 ### Time after 2<sup>20</sup> leaves
 
 | Operation               | Merkle Mountain Belt | Growing-depth Merkle tree |
 | :---------------------- | -------------------: | ------------------------: |
-| Root                    | 2.6 µs               | 2.9 µs                    |
-| Path of the newest leaf | 5.4 µs               | 2.8 µs                    |
-| Path of the oldest leaf | 2.7 µs               | 2.8 µs                    |
+| Root                    | 2.6 µs               | 2.8 µs                    |
+| Path of the newest leaf | 2.7 µs               | 2.8 µs                    |
+| Path of the oldest leaf | 2.8 µs               | 2.8 µs                    |
 
 ### Time against the leaf count
 

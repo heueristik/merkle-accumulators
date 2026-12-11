@@ -31,19 +31,19 @@
 <text class="muted" x="398" y="356" font-size="12" text-anchor="middle">2²⁰</text>
 <text class="muted" x="480" y="356" font-size="12" text-anchor="middle">2²⁴</text>
 <text class="muted" x="276" y="378" font-size="12" text-anchor="middle">Leaves in the accumulator</text>
-<polyline class="belt" fill="none" stroke-width="2" stroke-linejoin="round" points="72,310 154,279 235,247 317,214 398,180 480,146"/>
-<circle class="dot-belt" cx="72" cy="310" r="4" stroke-width="2"/>
-<circle class="dot-belt" cx="154" cy="279" r="4" stroke-width="2"/>
-<circle class="dot-belt" cx="235" cy="247" r="4" stroke-width="2"/>
-<circle class="dot-belt" cx="317" cy="214" r="4" stroke-width="2"/>
-<circle class="dot-belt" cx="398" cy="180" r="4" stroke-width="2"/>
+<polyline class="belt" fill="none" stroke-width="2" stroke-linejoin="round" points="72,311 154,278 235,245 317,212 398,178 480,146"/>
+<circle class="dot-belt" cx="72" cy="311" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="154" cy="278" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="235" cy="245" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="317" cy="212" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="398" cy="178" r="4" stroke-width="2"/>
 <circle class="dot-belt" cx="480" cy="146" r="4" stroke-width="2"/>
-<polyline class="growing" fill="none" stroke-width="2" stroke-linejoin="round" points="72,296 154,262 235,230 317,198 398,157 480,133"/>
+<polyline class="growing" fill="none" stroke-width="2" stroke-linejoin="round" points="72,296 154,263 235,232 317,199 398,166 480,133"/>
 <circle class="dot-growing" cx="72" cy="296" r="4" stroke-width="2"/>
-<circle class="dot-growing" cx="154" cy="262" r="4" stroke-width="2"/>
-<circle class="dot-growing" cx="235" cy="230" r="4" stroke-width="2"/>
-<circle class="dot-growing" cx="317" cy="198" r="4" stroke-width="2"/>
-<circle class="dot-growing" cx="398" cy="157" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="154" cy="263" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="235" cy="232" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="317" cy="199" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="398" cy="166" r="4" stroke-width="2"/>
 <circle class="dot-growing" cx="480" cy="133" r="4" stroke-width="2"/>
 <text class="text value" x="490" y="137" font-size="12">Growing-depth Merkle tree 3.4 µs</text>
 <text class="text value" x="490" y="152" font-size="12">Merkle Mountain Belt 3.2 µs</text>

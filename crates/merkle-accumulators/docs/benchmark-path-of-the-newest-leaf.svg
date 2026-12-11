@@ -17,13 +17,13 @@
 <line class="grid" x1="72" y1="336" x2="480" y2="336" stroke-width="1"/>
 <text class="muted value" x="64" y="340" font-size="12" text-anchor="end">0</text>
 <line class="grid" x1="72" y1="276" x2="480" y2="276" stroke-width="1"/>
-<text class="muted value" x="64" y="280" font-size="12" text-anchor="end">2 µs</text>
+<text class="muted value" x="64" y="280" font-size="12" text-anchor="end">1 µs</text>
 <line class="grid" x1="72" y1="216" x2="480" y2="216" stroke-width="1"/>
-<text class="muted value" x="64" y="220" font-size="12" text-anchor="end">4 µs</text>
+<text class="muted value" x="64" y="220" font-size="12" text-anchor="end">2 µs</text>
 <line class="grid" x1="72" y1="156" x2="480" y2="156" stroke-width="1"/>
-<text class="muted value" x="64" y="160" font-size="12" text-anchor="end">6 µs</text>
+<text class="muted value" x="64" y="160" font-size="12" text-anchor="end">3 µs</text>
 <line class="grid" x1="72" y1="96" x2="480" y2="96" stroke-width="1"/>
-<text class="muted value" x="64" y="100" font-size="12" text-anchor="end">8 µs</text>
+<text class="muted value" x="64" y="100" font-size="12" text-anchor="end">4 µs</text>
 <text class="muted" x="72" y="356" font-size="12" text-anchor="middle">2⁴</text>
 <text class="muted" x="154" y="356" font-size="12" text-anchor="middle">2⁸</text>
 <text class="muted" x="235" y="356" font-size="12" text-anchor="middle">2¹²</text>
@@ -31,20 +31,20 @@
 <text class="muted" x="398" y="356" font-size="12" text-anchor="middle">2²⁰</text>
 <text class="muted" x="480" y="356" font-size="12" text-anchor="middle">2²⁴</text>
 <text class="muted" x="276" y="378" font-size="12" text-anchor="middle">Leaves in the accumulator</text>
-<polyline class="belt" fill="none" stroke-width="2" stroke-linejoin="round" points="72,312 154,280 235,247 317,216 398,172 480,149"/>
-<circle class="dot-belt" cx="72" cy="312" r="4" stroke-width="2"/>
-<circle class="dot-belt" cx="154" cy="280" r="4" stroke-width="2"/>
-<circle class="dot-belt" cx="235" cy="247" r="4" stroke-width="2"/>
-<circle class="dot-belt" cx="317" cy="216" r="4" stroke-width="2"/>
-<circle class="dot-belt" cx="398" cy="172" r="4" stroke-width="2"/>
-<circle class="dot-belt" cx="480" cy="149" r="4" stroke-width="2"/>
-<polyline class="growing" fill="none" stroke-width="2" stroke-linejoin="round" points="72,319 154,302 235,286 317,269 398,252 480,236"/>
-<circle class="dot-growing" cx="72" cy="319" r="4" stroke-width="2"/>
-<circle class="dot-growing" cx="154" cy="302" r="4" stroke-width="2"/>
-<circle class="dot-growing" cx="235" cy="286" r="4" stroke-width="2"/>
-<circle class="dot-growing" cx="317" cy="269" r="4" stroke-width="2"/>
-<circle class="dot-growing" cx="398" cy="252" r="4" stroke-width="2"/>
-<circle class="dot-growing" cx="480" cy="236" r="4" stroke-width="2"/>
-<text class="text value" x="490" y="153" font-size="12">Merkle Mountain Belt 6.2 µs</text>
-<text class="text value" x="490" y="240" font-size="12">Growing-depth Merkle tree 3.3 µs</text>
+<polyline class="belt" fill="none" stroke-width="2" stroke-linejoin="round" points="72,307 154,274 235,240 317,207 398,173 480,142"/>
+<circle class="dot-belt" cx="72" cy="307" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="154" cy="274" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="235" cy="240" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="317" cy="207" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="398" cy="173" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="480" cy="142" r="4" stroke-width="2"/>
+<polyline class="growing" fill="none" stroke-width="2" stroke-linejoin="round" points="72,301 154,270 235,236 317,204 398,165 480,137"/>
+<circle class="dot-growing" cx="72" cy="301" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="154" cy="270" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="235" cy="236" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="317" cy="204" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="398" cy="165" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="480" cy="137" r="4" stroke-width="2"/>
+<text class="text value" x="490" y="141" font-size="12">Growing-depth Merkle tree 3.3 µs</text>
+<text class="text value" x="490" y="156" font-size="12">Merkle Mountain Belt 3.2 µs</text>
 </svg>

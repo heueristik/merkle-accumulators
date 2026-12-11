@@ -69,22 +69,36 @@ impl<H: NodeHasher> MerkleMountainBelt<H> {
             leaf_count: self.leaf_count(),
         };
         let position = usize::try_from(index).map_err(|_| out_of_range)?;
-        let range_nodes = self.range_nodes();
-        let mut first_leaf = 0;
-        for (range_index, range) in self.ranges().into_iter().enumerate() {
-            for (mountain_index, mountain) in range.iter().enumerate() {
-                let size = 1usize << mountain.height;
-                if position < first_leaf + size {
-                    let peaks: Vec<B256> = range.iter().map(|mountain| mountain.peak).collect();
-                    let mut siblings = self.mountain_path(position, mountain.height);
-                    siblings.extend(bag_path::<H>(&peaks, mountain_index));
-                    siblings.extend(bag_path::<H>(&range_nodes, range_index));
-                    return Ok(MembershipPath::new(siblings));
+
+        let ranges = self.ranges();
+        let (leaf_range, leaf_mountain, height) =
+            locate_leaf(&ranges, position).ok_or(out_of_range)?;
+        let peaks: Vec<B256> = ranges[leaf_range]
+            .iter()
+            .map(|mountain| mountain.peak)
+            .collect();
+
+        // The bag of the peaks before the mountain of the leaf is both the sibling of its peak and a step of the range
+        // node, so the range node of that range continues the bag instead of starting it again.
+        let (left_peaks, peak_siblings) = bag_path::<H>(&peaks, leaf_mountain);
+        let range_nodes: Vec<B256> = ranges
+            .iter()
+            .enumerate()
+            .filter_map(|(range_index, range)| {
+                if range_index == leaf_range {
+                    bag_from::<H>(left_peaks, peaks[leaf_mountain..].iter().copied())
+                } else {
+                    bag::<H>(range.iter().map(|mountain| mountain.peak))
                 }
-                first_leaf += size;
-            }
-        }
-        Err(out_of_range)
+            })
+            .collect();
+        let (_, range_siblings) = bag_path::<H>(&range_nodes, leaf_range);
+
+        let mut siblings = self.mountain_path(position, height);
+        siblings.extend(peak_siblings);
+        siblings.extend(range_siblings);
+
+        Ok(MembershipPath::new(siblings))
     }
 
     /// Returns the number of leaves.
@@ -196,17 +210,58 @@ fn bag<H: NodeHasher>(nodes: impl IntoIterator<Item = B256>) -> Option<B256> {
         .reduce(|left, right| H::hash_nodes(&left, &right))
 }
 
-/// Returns the siblings of the node at `position` in `bag(nodes)`, from the node up.
-fn bag_path<H: NodeHasher>(nodes: &[B256], position: usize) -> Vec<Sibling> {
-    let left = bag::<H>(nodes[..position].iter().copied()).map(|node| Sibling {
-        node,
-        is_left: true,
-    });
-    let right = nodes[position + 1..].iter().map(|&node| Sibling {
-        node,
-        is_left: false,
-    });
-    left.into_iter().chain(right).collect()
+/// Hashes the nodes from left to right into the node, which is a bag of the nodes before them.
+fn bag_from<H: NodeHasher>(
+    node: Option<B256>,
+    nodes: impl IntoIterator<Item = B256>,
+) -> Option<B256> {
+    match node {
+        Some(node) => Some(
+            nodes
+                .into_iter()
+                .fold(node, |left, right| H::hash_nodes(&left, &right)),
+        ),
+        None => bag::<H>(nodes),
+    }
+}
+
+/// Returns the range of the leaf at `position`, its mountain in that range, and the height of that mountain.
+fn locate_leaf(ranges: &[&[Mountain]], position: usize) -> Option<(usize, usize, u32)> {
+    let mut first_leaf = 0;
+
+    for (range_index, range) in ranges.iter().enumerate() {
+        for (mountain_index, mountain) in range.iter().enumerate() {
+            let size = 1usize << mountain.height;
+
+            if position < first_leaf + size {
+                return Some((range_index, mountain_index, mountain.height));
+            }
+
+            first_leaf += size;
+        }
+    }
+
+    None
+}
+
+/// Returns the bag of the nodes before `position`, and the siblings of the node at `position` in `bag(nodes)`, from the
+/// node up.
+fn bag_path<H: NodeHasher>(nodes: &[B256], position: usize) -> (Option<B256>, Vec<Sibling>) {
+    let left = bag::<H>(nodes[..position].iter().copied());
+
+    let siblings = left
+        .map(|node| Sibling {
+            node,
+            is_left: true,
+        })
+        .into_iter()
+        .chain(nodes[position + 1..].iter().map(|&node| Sibling {
+            node,
+            is_left: false,
+        }))
+        .collect();
+
+    (left, siblings)
 }
 
 #[cfg(test)]
