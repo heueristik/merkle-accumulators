@@ -82,7 +82,7 @@ Both contracts have hooks to override, and their NatSpec states the rules:
 - `_checkLeaf`, in both: reverts on a leaf that must not be added. The default accepts every leaf.
 - `_typicalAppendSize`, in the belt: the append size for which the belt stores its range and belt nodes. The root does not depend on it. The default is 1.
 - `_emptyLeaf`, in the tree: the leaf at each position after the last leaf. The default is keccak256 of `merkle-accumulators.empty-leaf`.
-- `_emptySubtreeRootTable`, in the tree: precomputed empty subtree roots, none by default. For an expensive node hash, such as Poseidon2, `EmptySubtreeRootTable` in `merkle-accumulators-0.1.0/test/utils/EmptySubtreeRootTable.sol` computes them and writes the override.
+- `_emptySubtreeRootTable`, in the tree: precomputed empty subtree roots, none by default. For an expensive node hash, such as Poseidon2, `EmptySubtreeRootTable` in `merkle-accumulators-0.1.0/src/libs/EmptySubtreeRootTable.sol` computes them and writes the override: `EmptySubtreeRootTable.source(EmptySubtreeRootTable.compute(_hashNodes, _emptyLeaf(), 64))` returns the source to copy into the contract.
 
 ## Membership paths
 

@@ -1,6 +1,5 @@
-# The published package holds what a consumer of the accumulators uses: the sources, the license, the README with its
-# charts, and the generator of the empty subtree root table that the README names. The files below serve this
-# repository alone, and every other file of test/ imports a remapping that a consumer of the package does not have.
+# The published package holds what a consumer of the accumulators uses: the sources, the license, and the README with
+# its charts. The files below serve this repository alone.
 .soldeerignore
 .solhint.json
 .solhint.other.json
@@ -10,8 +9,5 @@ package.json
 slither.config.json
 snapshots/
 soldeer.lock
-test/*
-!test/utils/
-test/utils/*
-!test/utils/EmptySubtreeRootTable.sol
+test/
 vendor/

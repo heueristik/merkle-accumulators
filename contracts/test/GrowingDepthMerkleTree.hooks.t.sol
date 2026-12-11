@@ -5,8 +5,8 @@ import {Test} from "forge-std-1.17.0/src/Test.sol";
 import {Poseidon2T4} from "privacy-boost-protocol-62a8140/Poseidon2T4.sol";
 
 import {GrowingDepthMerkleTree} from "../src/GrowingDepthMerkleTree.sol";
+import {EmptySubtreeRootTable} from "../src/libs/EmptySubtreeRootTable.sol";
 import {Poseidon2GrowingDepthMerkleTree} from "./mocks/Poseidon2GrowingDepthMerkleTree.m.sol";
-import {EmptySubtreeRootTable} from "./utils/EmptySubtreeRootTable.sol";
 import {NODE_DOMAIN} from "./utils/Poseidon2Nodes.sol";
 import {ReferenceGrowingDepthMerkleTree} from "./utils/ReferenceGrowingDepthMerkleTree.sol";
 
