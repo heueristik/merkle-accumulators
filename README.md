@@ -1,6 +1,9 @@
 # Merkle accumulators
 
-Append-only Merkle accumulators for Solidity and Rust, each with one root that commits to all leaves. The Merkle Mountain Belt computes its root in each append with few node hashes, and gives the newest leaves the shortest membership paths. The growing-depth Merkle tree has the cheapest append when a contract reads the root only sometimes.
+Append-only Merkle accumulators for Solidity and Rust, each with one root that commits to all leaves.
+
+- The **Merkle Mountain Belt** computes its root in each append with few node hashes, and gives the newest leaves the shortest membership paths.
+- The **growing-depth Merkle tree** has the cheapest append when a contract reads the root only sometimes.
 
 ![A Merkle Mountain Belt of 21 leaves in four mountains and three ranges](docs/merkle-mountain-belt.svg)
 
