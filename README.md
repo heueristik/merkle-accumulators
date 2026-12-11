@@ -25,9 +25,9 @@ Gas of an append of 1 leaf after 2<sup>20</sup> leaves, with the root after it: 
 
 [^tree-poseidon2]: 48,782 gas for `_append` and 734,965 gas for `_root`.
 
-**Poseidon2**, gas of an append of 1 leaf with the root after it, against the leaf count. The fixed-depth Merkle trees are the OZ `MerkleTree`.
-
 ![Gas of an append of 1 leaf with Poseidon2 against the leaf count](contracts/docs/benchmark-poseidon2-leaf-count.svg)
+
+*Figure 2: Poseidon2, gas of an append of 1 leaf with the root after it, against the leaf count. The fixed-depth Merkle trees are the OZ `MerkleTree`.*
 
 The [benchmark](contracts/README.md#benchmark) of the contracts has the charts for all leaf counts and append sizes.
 
@@ -59,7 +59,7 @@ A growing-depth Merkle tree is a binary Merkle tree that adds a level each time 
 
 ![A growing-depth Merkle tree of 21 leaves and depth 5](docs/growing-depth-merkle-tree.svg)
 
-*Figure 2: A tree of 21 leaves (10101 in binary) has depth 5. The root hashes the stored left siblings of the one bits, on levels 0, 2 and 4, with empty subtree roots.*
+*Figure 3: A tree of 21 leaves (10101 in binary) has depth 5. The root hashes the stored left siblings of the one bits, on levels 0, 2 and 4, with empty subtree roots.*
 
 ## Growth with the leaf count
 

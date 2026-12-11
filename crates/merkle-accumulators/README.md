@@ -74,16 +74,16 @@ An append of 2<sup>16</sup> leaves to an accumulator without leaves takes 140 ns
 
 ### Time against the leaf count
 
-**Root**:
-
 ![Time of the root against the leaf count](docs/benchmark-root.svg)
 
-**Path of the newest leaf**:
+*Figure 1: Time of the root.*
 
 ![Time of the path of the newest leaf against the leaf count](docs/benchmark-path-of-the-newest-leaf.svg)
 
-**Path of the oldest leaf**:
+*Figure 2: Time of the path of the newest leaf.*
 
 ![Time of the path of the oldest leaf against the leaf count](docs/benchmark-path-of-the-oldest-leaf.svg)
+
+*Figure 3: Time of the path of the oldest leaf.*
 
 Both accumulators keep every node of their mountains or full subtrees, so a path reads these siblings and does not hash them again. These nodes are about twice as many as the leaves. For a path, the belt also hashes the peaks and the range nodes to the left of the leaf from left to right, so the path of the newest leaf takes the longest.
