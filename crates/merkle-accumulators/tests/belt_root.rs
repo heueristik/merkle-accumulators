@@ -68,6 +68,7 @@ fn root_uses_the_node_hasher_of_the_belt() {
 fn append_of_no_leaves_leaves_the_belt_unchanged() {
     let mut belt = belt(5);
     let before = belt.clone();
+
     belt.append(&[])
         .expect("the append does not go past the maximum leaf count");
 
@@ -81,6 +82,7 @@ proptest! {
     ) {
         let mut split: MerkleMountainBelt = MerkleMountainBelt::default();
         let mut next = 1;
+
         for size in append_sizes {
             let batch: Vec<B256> = (next..next + size).map(leaf).collect();
             split.append(&batch).expect("the append does not go past the maximum leaf count");

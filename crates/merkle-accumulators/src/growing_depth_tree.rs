@@ -31,9 +31,11 @@ impl<H: NodeHasher> GrowingDepthMerkleTree<H> {
                 index: self.leaf_count() + position as u64,
             });
         }
+
         for &leaf in leaves {
             self.add(leaf);
         }
+
         Ok(())
     }
 
@@ -52,6 +54,7 @@ impl<H: NodeHasher> GrowingDepthMerkleTree<H> {
                 leaf_count: self.leaf_count(),
             });
         }
+
         let siblings = (0..self.depth())
             .map(|level| {
                 let position = index >> level;
@@ -61,6 +64,7 @@ impl<H: NodeHasher> GrowingDepthMerkleTree<H> {
                 }
             })
             .collect();
+
         Ok(MembershipPath::new(siblings))
     }
 
@@ -80,15 +84,19 @@ impl<H: NodeHasher> GrowingDepthMerkleTree<H> {
     fn add(&mut self, leaf: B256) {
         let mut node = leaf;
         let mut level = 0;
+
         loop {
             if self.levels.len() == level {
                 self.levels.push(Vec::new());
             }
+
             let nodes = &mut self.levels[level];
             nodes.push(node);
+
             if nodes.len() % 2 == 1 {
                 return;
             }
+
             node = H::hash_nodes(&nodes[nodes.len() - 2], &nodes[nodes.len() - 1]);
             level += 1;
         }
@@ -101,12 +109,15 @@ impl<H: NodeHasher> GrowingDepthMerkleTree<H> {
             .get(level as usize)
             .zip(usize::try_from(position).ok())
             .and_then(|(nodes, position)| nodes.get(position));
+
         if let Some(node) = stored {
             return *node;
         }
+
         if u128::from(position) << level >= u128::from(self.leaf_count()) {
             return empty_subtree_root::<H>(level);
         }
+
         // The subtree holds the last leaf and empty leaves, so no level stores its root; level 0 stores all leaves.
         H::hash_nodes(
             &self.node(level - 1, 2 * position),

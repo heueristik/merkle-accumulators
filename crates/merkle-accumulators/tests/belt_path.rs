@@ -11,6 +11,7 @@ fn path_of_each_leaf_verifies_against_the_root_for_each_leaf_count_up_to_300() {
     for count in 1..=300 {
         let belt = belt(count);
         let root = belt.root();
+
         for index in 0..count {
             let path = belt.path(index).expect("the index is below the leaf count");
             let k = count - index;
@@ -35,6 +36,7 @@ fn verify_fails_on_a_path_with_a_changed_sibling_node_or_side() {
     for count in 1..=64 {
         let belt = belt(count);
         let root = belt.root();
+
         for index in 0..count {
             let path = belt.path(index).expect("the index is below the leaf count");
 

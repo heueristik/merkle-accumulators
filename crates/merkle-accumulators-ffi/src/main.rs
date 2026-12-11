@@ -45,13 +45,16 @@ fn main() -> anyhow::Result<()> {
     else {
         bail!("usage: merkle-accumulators-ffi <belt-roots | growing-depth-tree-roots> <hex input>");
     };
+
     let input = hex::decode(&input).context("the input is not hexadecimal")?;
     let output = match command.as_str() {
         "belt-roots" => roots::<MerkleMountainBelt>(&input)?,
         "growing-depth-tree-roots" => roots::<GrowingDepthMerkleTree>(&input)?,
         _ => bail!("unknown command {command}"),
     };
+
     print!("{}", hex::encode_prefixed(output));
+
     Ok(())
 }
 
@@ -59,9 +62,11 @@ fn main() -> anyhow::Result<()> {
 fn roots<A: Accumulator>(input: &[u8]) -> anyhow::Result<Vec<u8>> {
     let (leaves, append_sizes) = <(Vec<B256>, Vec<U256>)>::abi_decode_params(input)
         .context("the input is not (bytes32[], uint256[])")?;
+
     let mut accumulator = A::default();
     let mut roots = Vec::with_capacity(append_sizes.len());
     let mut next = 0usize;
+
     for (append, size) in append_sizes.iter().enumerate() {
         let batch = usize::try_from(*size)
             .ok()
@@ -72,16 +77,20 @@ fn roots<A: Accumulator>(input: &[u8]) -> anyhow::Result<Vec<u8>> {
                     leaves.len()
                 )
             })?;
+
         accumulator
             .append(batch)
             .with_context(|| format!("append {append} of {size} leaves fails"))?;
+
         roots.push(accumulator.root());
         next += batch.len();
     }
+
     ensure!(
         next == leaves.len(),
         "the appends take {next} of the {} leaves",
         leaves.len()
     );
+
     Ok(roots.abi_encode())
 }

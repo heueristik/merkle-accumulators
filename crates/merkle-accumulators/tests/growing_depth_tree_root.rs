@@ -32,6 +32,7 @@ fn root_of_two_leaves_adds_a_level_of_two_empty_leaves() {
 fn root_matches_the_reference_for_each_leaf_count_up_to_300() {
     let leaves: Vec<B256> = (1..=300).map(leaf).collect();
     let mut tree: GrowingDepthMerkleTree = GrowingDepthMerkleTree::default();
+
     for count in 1..=leaves.len() {
         tree.append(&leaves[count - 1..count])
             .expect("no leaf of the paper is the empty leaf");
@@ -108,6 +109,7 @@ proptest! {
     ) {
         let mut split: GrowingDepthMerkleTree = GrowingDepthMerkleTree::default();
         let mut next = 1;
+
         for size in append_sizes {
             let batch: Vec<B256> = (next..next + size).map(leaf).collect();
             split.append(&batch).expect("no leaf of the paper is the empty leaf");
@@ -124,6 +126,7 @@ fn reference_root(leaves: &[B256]) -> B256 {
     let width = (leaves.len() + 1).next_power_of_two();
     let mut nodes = leaves.to_vec();
     nodes.resize(width, EMPTY_LEAF);
+
     while nodes.len() > 1 {
         let (pairs, _) = nodes.as_chunks::<2>();
         nodes = pairs
@@ -131,6 +134,7 @@ fn reference_root(leaves: &[B256]) -> B256 {
             .map(|&[left, right]| hash(left, right))
             .collect();
     }
+
     nodes[0]
 }
 

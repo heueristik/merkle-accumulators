@@ -46,9 +46,11 @@ impl<H: NodeHasher> MerkleMountainBelt<H> {
     /// Appends the leaves in their order, or returns `Error::LeafCountTooLarge` and does not change the belt.
     pub fn append(&mut self, leaves: &[B256]) -> Result<(), Error> {
         leaf_count_after(self.leaf_count(), leaves.len())?;
+
         for &leaf in leaves {
             self.add(leaf);
         }
+
         Ok(())
     }
 
@@ -98,15 +100,18 @@ impl<H: NodeHasher> MerkleMountainBelt<H> {
             peak: leaf,
             height: 0,
         });
+
         let pair = (1..self.mountains.len())
             .rev()
             .find(|&right| self.mountains[right - 1].height == self.mountains[right].height);
+
         if let Some(right) = pair {
             let left = self.mountains[right - 1];
             let merged = Mountain {
                 peak: H::hash_nodes(&left.peak, &self.mountains[right].peak),
                 height: left.height + 1,
             };
+
             // The two mountains cover the next aligned block of their level, so the peak is the next node of its level.
             self.push_node(merged.height, merged.peak);
             self.mountains[right - 1] = merged;
@@ -117,9 +122,11 @@ impl<H: NodeHasher> MerkleMountainBelt<H> {
     /// Appends the node to `level`, which is at most one above the highest level.
     fn push_node(&mut self, level: u32, node: B256) {
         let level = level as usize;
+
         if self.levels.len() == level {
             self.levels.push(Vec::new());
         }
+
         self.levels[level].push(node);
     }
 
@@ -149,19 +156,23 @@ impl<H: NodeHasher> MerkleMountainBelt<H> {
         let mountains = &self.mountains;
         let mut ranges = Vec::new();
         let mut start = 0;
+
         for next in 1..mountains.len() {
             // A range ends after a mountain that is two higher than the next one or that ends a pair of equal height.
             let left = mountains[next - 1].height;
             let is_two_higher = left == mountains[next].height + 2;
             let ends_pair = next >= 2 && mountains[next - 2].height == left;
+
             if is_two_higher || ends_pair {
                 ranges.push(&mountains[start..next]);
                 start = next;
             }
         }
+
         if start < mountains.len() {
             ranges.push(&mountains[start..]);
         }
+
         ranges
     }
 }

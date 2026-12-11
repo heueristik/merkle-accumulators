@@ -87,12 +87,14 @@ fn time<A: Accumulator>(criterion: &mut Criterion) {
         group.bench_function(BenchmarkId::new("root", &parameter), |bencher| {
             bencher.iter(|| black_box(&accumulator).root());
         });
+
         group.bench_function(
             BenchmarkId::new("path-of-the-newest-leaf", &parameter),
             |bencher| {
                 bencher.iter(|| black_box(&accumulator).path(leaf_count - 1));
             },
         );
+
         group.bench_function(
             BenchmarkId::new("path-of-the-oldest-leaf", &parameter),
             |bencher| {
@@ -100,6 +102,7 @@ fn time<A: Accumulator>(criterion: &mut Criterion) {
             },
         );
     }
+
     group.finish();
 }
 

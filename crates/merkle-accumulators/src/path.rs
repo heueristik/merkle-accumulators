@@ -42,6 +42,7 @@ impl<H: NodeHasher> MembershipPath<H> {
                 H::hash_nodes(&node, &sibling.node)
             }
         });
+
         computed_root == *root
     }
 }
