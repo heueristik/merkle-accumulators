@@ -19,7 +19,7 @@ def tickStep($largest):
   | [1, 2, 2.5, 3, 5, 10][] | . * $magnitude | select(. >= $raw);
 
 . as $gas
-| [4, 8, 12, 16, 20] as $exponents
+| [4, 8, 12, 16, 20, 24] as $exponents
 | 72 as $left | 480 as $right | 96 as $top | 336 as $bottom
 | [
     {key: "belt-1", class: "belt", name: "Merkle Mountain Belt"},

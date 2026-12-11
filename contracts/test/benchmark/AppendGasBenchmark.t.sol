@@ -14,7 +14,7 @@ import {
     Poseidon2GrowingDepthTree
 } from "./BenchmarkTrees.sol";
 
-/// @dev Measures the gas of appends with Poseidon2 node hashes and with keccak256 node hashes, after 2^4 to 2^20
+/// @dev Measures the gas of appends with Poseidon2 node hashes and with keccak256 node hashes, after 2^4 to 2^24
 /// leaves. For Poseidon2, each tree fills with keccak256 node hashes, which takes less time. A write of the value that a
 /// slot already holds uses less gas, so after the keccak256 fill the values can be slightly too high.
 /// The profile `benchmark` runs each call of a test as its own transaction, so each append starts with cold storage.
@@ -35,7 +35,7 @@ contract AppendGasBenchmark is Test {
     uint256 internal constant _SINGLE_APPEND_COUNT = 1024;
 
     /// @dev The largest exponent of the start counts.
-    uint256 internal constant _MAX_EXPONENT = 20;
+    uint256 internal constant _MAX_EXPONENT = 24;
 
     function test_gas_of_the_belt_at_typical_append_size_1_with_poseidon2() public {
         _benchmark({
