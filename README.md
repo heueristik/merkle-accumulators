@@ -1,5 +1,7 @@
 # Merkle accumulators
 
+[![Contracts workflow status](https://img.shields.io/github/actions/workflow/status/heueristik/merkle-accumulators/contracts.yml?branch=main&style=flat-square&logo=solidity&logoColor=white&label=contracts)](https://github.com/heueristik/merkle-accumulators/actions/workflows/contracts.yml) [![Crates workflow status](https://img.shields.io/github/actions/workflow/status/heueristik/merkle-accumulators/crates.yml?branch=main&style=flat-square&logo=rust&logoColor=white&label=crates)](https://github.com/heueristik/merkle-accumulators/actions/workflows/crates.yml) ![Test coverage](https://img.shields.io/badge/coverage-100%25-brightgreen?style=flat-square) [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
+
 Append-only Merkle accumulators for Solidity and Rust, each with one root that commits to all leaves.
 
 - The **Merkle Mountain Belt** computes its root in each append with few node hashes, and gives the newest leaves the shortest membership paths.

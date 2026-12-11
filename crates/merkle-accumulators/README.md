@@ -1,5 +1,7 @@
 # Merkle accumulators for Rust
 
+[![Workflow status](https://img.shields.io/github/actions/workflow/status/heueristik/merkle-accumulators/crates.yml?branch=main&style=flat-square&logo=rust&logoColor=white&label=tests)](https://github.com/heueristik/merkle-accumulators/actions/workflows/crates.yml) ![Test coverage](https://img.shields.io/badge/coverage-100%25-brightgreen?style=flat-square) [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](https://github.com/heueristik/merkle-accumulators/blob/main/LICENSE)
+
 Two append-only Merkle accumulators as Rust types. Each has one root that commits to all leaves, and keeps every node, so that it gives the membership path of each leaf.
 
 - `MerkleMountainBelt`: the Merkle Mountain Belt of Cevallos, Hambrock and Stewart ([arXiv 2511.13582](https://arxiv.org/abs/2511.13582)), in which the membership path of the $k$-th newest leaf has at most $2 \log_2 k + 3$ nodes.
