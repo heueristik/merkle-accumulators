@@ -16,30 +16,35 @@
 <text class="muted" x="226" y="72" font-size="12">Growing-depth Merkle tree</text>
 <line class="grid" x1="72" y1="336" x2="480" y2="336" stroke-width="1"/>
 <text class="muted value" x="64" y="340" font-size="12" text-anchor="end">0</text>
-<line class="grid" x1="72" y1="256" x2="480" y2="256" stroke-width="1"/>
-<text class="muted value" x="64" y="260" font-size="12" text-anchor="end">1 µs</text>
-<line class="grid" x1="72" y1="176" x2="480" y2="176" stroke-width="1"/>
-<text class="muted value" x="64" y="180" font-size="12" text-anchor="end">2 µs</text>
+<line class="grid" x1="72" y1="276" x2="480" y2="276" stroke-width="1"/>
+<text class="muted value" x="64" y="280" font-size="12" text-anchor="end">1 µs</text>
+<line class="grid" x1="72" y1="216" x2="480" y2="216" stroke-width="1"/>
+<text class="muted value" x="64" y="220" font-size="12" text-anchor="end">2 µs</text>
+<line class="grid" x1="72" y1="156" x2="480" y2="156" stroke-width="1"/>
+<text class="muted value" x="64" y="160" font-size="12" text-anchor="end">3 µs</text>
 <line class="grid" x1="72" y1="96" x2="480" y2="96" stroke-width="1"/>
-<text class="muted value" x="64" y="100" font-size="12" text-anchor="end">3 µs</text>
+<text class="muted value" x="64" y="100" font-size="12" text-anchor="end">4 µs</text>
 <text class="muted" x="72" y="356" font-size="12" text-anchor="middle">2⁴</text>
-<text class="muted" x="174" y="356" font-size="12" text-anchor="middle">2⁸</text>
-<text class="muted" x="276" y="356" font-size="12" text-anchor="middle">2¹²</text>
-<text class="muted" x="378" y="356" font-size="12" text-anchor="middle">2¹⁶</text>
-<text class="muted" x="480" y="356" font-size="12" text-anchor="middle">2²⁰</text>
+<text class="muted" x="154" y="356" font-size="12" text-anchor="middle">2⁸</text>
+<text class="muted" x="235" y="356" font-size="12" text-anchor="middle">2¹²</text>
+<text class="muted" x="317" y="356" font-size="12" text-anchor="middle">2¹⁶</text>
+<text class="muted" x="398" y="356" font-size="12" text-anchor="middle">2²⁰</text>
+<text class="muted" x="480" y="356" font-size="12" text-anchor="middle">2²⁴</text>
 <text class="muted" x="276" y="378" font-size="12" text-anchor="middle">Leaves in the accumulator</text>
-<polyline class="belt" fill="none" stroke-width="2" stroke-linejoin="round" points="72,303 174,261 276,219 378,176 480,133"/>
-<circle class="dot-belt" cx="72" cy="303" r="4" stroke-width="2"/>
-<circle class="dot-belt" cx="174" cy="261" r="4" stroke-width="2"/>
-<circle class="dot-belt" cx="276" cy="219" r="4" stroke-width="2"/>
-<circle class="dot-belt" cx="378" cy="176" r="4" stroke-width="2"/>
-<circle class="dot-belt" cx="480" cy="133" r="4" stroke-width="2"/>
-<polyline class="growing" fill="none" stroke-width="2" stroke-linejoin="round" points="72,283 174,240 276,197 378,155 480,112"/>
-<circle class="dot-growing" cx="72" cy="283" r="4" stroke-width="2"/>
-<circle class="dot-growing" cx="174" cy="240" r="4" stroke-width="2"/>
-<circle class="dot-growing" cx="276" cy="197" r="4" stroke-width="2"/>
-<circle class="dot-growing" cx="378" cy="155" r="4" stroke-width="2"/>
-<circle class="dot-growing" cx="480" cy="112" r="4" stroke-width="2"/>
-<text class="text value" x="490" y="116" font-size="12">Growing-depth Merkle tree 2.8 µs</text>
-<text class="text value" x="490" y="137" font-size="12">Merkle Mountain Belt 2.5 µs</text>
+<polyline class="belt" fill="none" stroke-width="2" stroke-linejoin="round" points="72,310 154,279 235,247 317,214 398,180 480,146"/>
+<circle class="dot-belt" cx="72" cy="310" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="154" cy="279" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="235" cy="247" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="317" cy="214" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="398" cy="180" r="4" stroke-width="2"/>
+<circle class="dot-belt" cx="480" cy="146" r="4" stroke-width="2"/>
+<polyline class="growing" fill="none" stroke-width="2" stroke-linejoin="round" points="72,296 154,262 235,230 317,198 398,157 480,133"/>
+<circle class="dot-growing" cx="72" cy="296" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="154" cy="262" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="235" cy="230" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="317" cy="198" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="398" cy="157" r="4" stroke-width="2"/>
+<circle class="dot-growing" cx="480" cy="133" r="4" stroke-width="2"/>
+<text class="text value" x="490" y="137" font-size="12">Growing-depth Merkle tree 3.4 µs</text>
+<text class="text value" x="490" y="152" font-size="12">Merkle Mountain Belt 3.2 µs</text>
 </svg>

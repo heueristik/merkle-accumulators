@@ -22,7 +22,7 @@ def tickStep($largest):
   | (input_filename | split("/")) as $path
   | {accumulator: $path[-5], operation: $path[-4], parameter: $path[-3], time: ((.slope // .mean).point_estimate / 1000)}
 ] as $estimates
-| [4, 8, 12, 16, 20] as $exponents
+| [4, 8, 12, 16, 20, 24] as $exponents
 | 72 as $left | 480 as $right | 96 as $top | 336 as $bottom
 | [
     {key: "merkle-mountain-belt", class: "belt", name: "Merkle Mountain Belt"},

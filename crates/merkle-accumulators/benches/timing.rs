@@ -7,7 +7,7 @@ use criterion::{BenchmarkId, Criterion, Throughput, criterion_group, criterion_m
 use merkle_accumulators::{GrowingDepthMerkleTree, MembershipPath, MerkleMountainBelt};
 
 /// The leaf counts, as powers of two, after which the root and the paths are timed.
-const LEAF_COUNT_EXPONENTS: [u32; 5] = [4, 8, 12, 16, 20];
+const LEAF_COUNT_EXPONENTS: [u32; 6] = [4, 8, 12, 16, 20, 24];
 
 /// The number of leaves, as a power of two, that one append adds to the accumulator without leaves.
 const APPEND_SIZE_EXPONENT: u32 = 16;
