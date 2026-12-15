@@ -100,7 +100,7 @@ The charts show each append with the root after it. Without the root, an append 
 
 ### Gas per appended leaf after 2<sup>20</sup> leaves
 
-Mean of 1,024 appends, each with the root after it and with cold storage.
+Mean of 1,024 appends, each with the root after it and with cold storage. The gas of one Poseidon2 node hash is the difference between the two hash variants of the fixed-depth trees, whose node-hash count is their depth; depths 24 and 32 agree on it to within 1 gas.
 
 ![Gas per appended leaf with keccak256 after 2^20 leaves](docs/benchmark-keccak256.svg)
 
@@ -108,7 +108,7 @@ Mean of 1,024 appends, each with the root after it and with cold storage.
 
 ![Gas per appended leaf with Poseidon2 after 2^20 leaves](docs/benchmark-poseidon2.svg)
 
-*Figure 2: Poseidon2, 36,314 gas per node hash.*
+*Figure 2: Poseidon2, 35,557 gas per node hash above keccak256.*
 
 ### Gas of an append of 1 leaf against the leaf count
 
@@ -120,4 +120,4 @@ Mean of the appends in each of 8 intervals per doubling of the leaf count, at mo
 
 ![Gas of an append of 1 leaf with Poseidon2 against the leaf count](docs/benchmark-poseidon2-leaf-count.svg)
 
-*Figure 4: Poseidon2, 36,314 gas per node hash.*
+*Figure 4: Poseidon2, 35,557 gas per node hash above keccak256.*
